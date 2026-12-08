@@ -1,278 +1,323 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111416">
 <title>Ashes Beneath | The Veiled Library</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
-
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #111516;
-  --panel: #1a1e1f;
-  --gold: #aa9874;
-  --text: #e1ddd3;
-  --muted: #9b9b94;
-  --line: #45443d;
+:root{
+  --bg:#111416;--bg2:#171b1e;--panel:#1b2023;--ink:#e1ddd3;
+  --muted:#9b9b94;--dim:#666e70;--gold:#aa9874;--line:#41494a;
+  --ice:#c4d0d1;--ash:#747a79;
 }
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Shippori Mincho', serif;
-  line-height: 2;
-  overflow-x: hidden;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--ink);font-family:'Shippori Mincho',serif;line-height:2;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.10;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.topbar{position:fixed;z-index:30;top:0;left:0;width:100%;height: sixty;min-height:62px;padding:12px 6%;display:flex;justify-content:space-between;align-items:center;background:rgba(17,20,22,.78);backdrop-filter:blur(12px);border-bottom:1px solid rgba(170,152,116,.22)}
+.brand{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:15px;letter-spacing:3px}
+.toplink{font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:2px;color:var(--muted)}
+.hero{min-height:100svh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:110px 24px 90px;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,rgba(107,121,124,.17),transparent 55%),linear-gradient(180deg,#151a1d 0%,#111416 78%)}
+.hero:before,.hero:after{content:"";position:absolute;left:50%;top:50%;width:min(76vw,390px);aspect-ratio:1;border:1px solid rgba(170,152,116,.15);border-radius:50%;transform:translate(-50%,-50%);animation:turn 70s linear infinite}
+.hero:after{width:min(91vw,470px);border-color:rgba(196,208,209,.08);animation-direction:reverse;animation-duration:105s}
+@keyframes turn{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hero-inner{position:relative;z-index:2;max-width:700px}
+.kicker,.eyebrow{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:12px;letter-spacing:5px;text-transform:uppercase}
+.hero h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(48px,12vw,88px);letter-spacing:7px;line-height:1.05;margin:25px 0 20px;animation:rise 2s both}
+.hero-sub{font-size:12px;letter-spacing:3px;color:#aeb5b3}
+.hero-note{margin:55px auto 0;color:var(--muted);font-size:11px;letter-spacing:2px;line-height:2.5}
+.scroll-cue{position:absolute;bottom:27px;left:50%;transform:translateX(-50%);font:11px 'Cormorant Garamond',serif;letter-spacing:4px;color:var(--gold)}
+.scroll-cue:after{content:"";display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(var(--gold),transparent);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.55);transform-origin:top;opacity:.4}50%{transform:scaleY(1);opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(22px);letter-spacing:12px}to{opacity:1;transform:translateY(0);letter-spacing:7px}}
+.particles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.particle{position:absolute;top:-12px;width:3px;height:3px;border-radius:50%;background:#d9e0df;opacity:0;filter:blur(.2px);animation:fall linear infinite}
+.particle.ash{width:2px;height:2px;background:#9b9181;filter:blur(.8px)}
+@keyframes fall{0%{transform:translate3d(0,-5vh,0);opacity:0}12%{opacity:.65}85%{opacity:.4}100%{transform:translate3d(var(--drift),110vh,0);opacity:0}}
+section{padding:100px 8%;position:relative}
+.section-head{text-align:center;margin-bottom:48px}
+.section-no{font:12px 'Cormorant Garamond',serif;letter-spacing:4px;color:var(--gold)}
+.section-title{font:300 clamp(27px,6vw,39px) 'Cormorant Garamond',serif;letter-spacing:4px;color:var(--ink);margin:7px 0}
+.section-caption{font-size:10px;letter-spacing:3px;color:var(--dim)}
+.introduction{max-width:620px;margin:auto;text-align:center;color:#b5b8b3;font-size:13px;line-height:2.7;white-space:normal}
+.introduction .space{display:block;height:22px}
+.rule{height:1px;width:0;max-width:170px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:45px auto;transition:width 1.5s ease}
+.rule.visible{width:100%}
+.world{background:linear-gradient(180deg,#14191b,#171b1d 55%,#14181a)}
+.world-grid{max-width:780px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(170,152,116,.18);border:1px solid rgba(170,152,116,.18)}
+.world-item{background:#171c1e;padding:25px 22px;min-height:120px}
+.world-label{font:11px 'Cormorant Garamond',serif;letter-spacing:3px;color:var(--gold);margin-bottom:9px}
+.world-value{font-size:13px;color:#c5c8c2;line-height:1.9}
+.people{background:#111416}
+.person{max-width:850px;margin:0 auto 100px;position:relative}
+.person:last-child{margin-bottom:0}
+.person-head{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:28px}
+.person-index{font:12px 'Cormorant Garamond',serif;letter-spacing:4px;color:var(--gold)}
+.person-name{font-size:clamp(25px,6vw,38px);font-weight:400;letter-spacing:3px;line-height:1.55;margin-top:5px}
+.person-latin{font:14px 'Cormorant Garamond',serif;letter-spacing:3px;color:var(--muted)}
+.person-age{font:12px 'Cormorant Garamond',serif;letter-spacing:2px;color:var(--dim);text-align:right;white-space:nowrap}
+.person-layout{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:35px;align-items:start}
+.person-copy{font-size:13px;color:#c2c3bd;line-height:2.35}
+.person-copy p{margin-bottom:20px}
+.person-copy p:last-child{margin-bottom:0}
+.person-aside{border-left:1px solid rgba(170,152,116,.35);padding:5px 0 5px 18px;color:var(--muted);font-size:11px;line-height:2.2}
+.aside-label{font:11px 'Cormorant Garamond',serif;letter-spacing:2px;color:var(--gold);margin-bottom:8px}
+.traits{display:flex;flex-wrap:wrap;gap:7px;margin-top:23px}
+.trait{border:1px solid #41494a;padding:3px 10px;color:#aeb4b0;font-size:10px;letter-spacing:1px}
+.sealed{margin-top:35px;border-top:1px solid rgba(170,152,116,.23);padding-top:22px}
+.sealed-label{font:11px 'Cormorant Garamond',serif;letter-spacing:3px;color:var(--gold);margin-bottom:13px}
+.sealed button{width:100%;text-align:left;background:transparent;border:1px solid #454d4d;color:#c3c5be;padding:14px 17px;font-size:12px;letter-spacing:1px;cursor:pointer;transition:background .4s,border-color .4s,color .4s}
+.sealed button:after{content:"＋";float:right;color:var(--gold);font-family:'Cormorant Garamond',serif}
+.sealed button[aria-expanded="true"]:after{content:"−"}
+.sealed button:active{background:#252b2d}
+.secret-content{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .8s ease,opacity .8s ease,margin .8s ease;margin-top:0}
+.secret-content.open{grid-template-rows:1fr;opacity:1;margin-top:17px}
+.secret-inner{overflow:hidden;min-height:0}
+.secret-paper{position:relative;background:linear-gradient(135deg,rgba(42,47,47,.8),rgba(26,30,31,.95));border-left:2px solid var(--gold);padding:23px 22px;color:#c4c2b9;font-size:12px;line-height:2.35}
+.secret-paper:before{content:"RESTRICTED / PERSONAL RECORD";display:block;font:10px 'Cormorant Garamond',serif;letter-spacing:3px;color:var(--gold);margin-bottom:17px}
+.secret-paper p{margin-bottom:17px}
+.secret-paper p:last-child{margin-bottom:0}
+.afterword{max-width:690px;margin:0 auto;text-align:center;color:#aeb2ad;font-size:12px;line-height:2.6}
+.afterword .last-line{font:italic 22px 'Cormorant Garamond',serif;letter-spacing:2px;color:#c4c8c3;margin-top:35px}
+.footer{padding:35px 20px;text-align:center;border-top:1px solid #343c3d;color:var(--dim);font:11px 'Cormorant Garamond',serif;letter-spacing:3px}
+.footer a{display:inline-block;margin-bottom:12px;color:var(--gold)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 1.1s ease,transform 1.1s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:620px){
+ .topbar{padding:11px 5%}.brand{font-size:13px;letter-spacing:2px}.toplink{font-size:11px}
+ section{padding:78px 7%}.hero{min-height:94svh}.hero h1{letter-spacing:5px}
+ .world-grid{grid-template-columns:1fr}.world-item{min-height:0;padding:20px}
+ .person-head{grid-template-columns:1fr;gap:5px}.person-age{text-align:left}
+ .person-layout{grid-template-columns:1fr;gap:23px}.person-aside{border-left:0;border-top:1px solid rgba(170,152,116,.25);padding:15px 0 0}
+ .person-copy{font-size:12px;line-height:2.4}.secret-paper{padding:19px 17px}
 }
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">THE VEILED LIBRARY</a>
+  <a class="toplink" href="#opening">NORTHERN FRONT / 001</a>
+</header>
 
-a { color: inherit; text-decoration: none; }
+<main>
+  <section class="hero" id="opening">
+    <div class="particles" id="particles" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="kicker">COLLECTION 001　/　THE NORTHERN FRONT</div>
+      <h1>ASHES<br>BENEATH</h1>
+      <p class="hero-sub">雪の下に埋もれたもの。</p>
+      <p class="hero-note">GRANOVIA　—　NORTHERN TERRITORY<br>PERSONNEL &amp; HISTORICAL RECORDS</p>
+    </div>
+    <div class="scroll-cue">SCROLL TO READ</div>
+  </section>
 
-.topbar {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 19px 7%;
-  border-bottom: 1px solid var(--line);
-  background: rgba(17,21,22,.95);
+  <section id="introduction">
+    <div class="section-head reveal">
+      <div class="section-no">FOREWORD / 001</div>
+      <h2 class="section-title">Ashes Beneath</h2>
+      <div class="section-caption">序　—　北方の記録</div>
+    </div>
+    <div class="introduction reveal">
+      舞台は、北方の国家グラノヴィア。<br>
+      終わりの見えない紛争が続くこの国では、<br>
+      冬もまた長く、厳しい。
+      <span class="space"></span>
+      過去を背負いながら生きる男と、<br>
+      過去から目を逸らし続ける男。
+      <span class="space"></span>
+      雪が降っている。<br>
+      今日も、明日も。<br>
+      この国では、冬が終わることを誰も期待しない。
+      <span class="space"></span>
+      遠くで砲声が響く。<br>
+      白い息が宙に溶ける。<br>
+      窓の向こうには、見渡す限りの雪原。
+      <span class="space"></span>
+      ここでは、誰もが何かを失っている。<br>
+      そして、誰もがそれを語ろうとはしない。
+      <span class="space"></span>
+      黒い羽根が、雪の上にひとつ。<br>
+      淡い灯火が、凍えた窓辺にひとつ。
+    </div>
+    <div class="rule reveal"></div>
+  </section>
+
+  <section class="world" id="world">
+    <div class="section-head reveal">
+      <div class="section-no">COUNTRY FILE / 001</div>
+      <h2 class="section-title">Granovia</h2>
+      <div class="section-caption">グラノヴィア共和国　—　国家概要</div>
+    </div>
+    <div class="world-grid reveal">
+      <div class="world-item"><div class="world-label">LOCATION</div><div class="world-value">北方地域</div></div>
+      <div class="world-item"><div class="world-label">CLIMATE</div><div class="world-value">長く厳しい冬。雪に閉ざされる土地。</div></div>
+      <div class="world-item"><div class="world-label">CONDITION</div><div class="world-value">終わりの見えない紛争が継続している。</div></div>
+      <div class="world-item"><div class="world-label">MILITARY</div><div class="world-value">共和国軍・特殊任務部隊</div></div>
+    </div>
+  </section>
+
+  <section class="people" id="personnel">
+    <div class="section-head reveal">
+      <div class="section-no">PERSONNEL FILES / 002</div>
+      <h2 class="section-title">Those Who Remain</h2>
+      <div class="section-caption">北方戦線　—　人物記録</div>
+    </div>
+
+    <article class="person reveal" id="alexei">
+      <div class="person-head">
+        <div>
+          <div class="person-index">FILE 001　/　THE RAVEN</div>
+          <h3 class="person-name">アレクセイ・ヴォルコフ</h3>
+          <div class="person-latin">ALEKSEI VOLKOV</div>
+        </div>
+        <div class="person-age">34 YEARS OLD<br>GRANOVIA</div>
+      </div>
+      <div class="person-layout">
+        <div class="person-copy">
+          <p>グラノヴィア共和国出身。特殊任務部隊所属の軍人。セヴェルと同じ任務を担う。</p>
+          <p>身長194cm。灰褐色の短髪、灰青色の目、彫りの深い厳つい顔立ち。厚みのあるがっしりした体格。軍服は着崩し、袖を肘まで無造作にまくっている。腕を引っ掻く癖があり、笑うと低い声が漏れる。</p>
+          <p>粗野で無愛想、口が悪い。皮肉屋で他人への関心が薄い。一方、歴史や文学、医学にも造詣が深く、意外なほど知的で教養がある。</p>
+          <p>英語は流暢だが荒っぽい口語を好み、苛立つと母国語で悪態をつく。戦争を美化せず、現実主義的な価値観を持つ。</p>
+          <p>淡白で、他人と深く関わることを好まない。甘い言葉や露骨な愛情表現は苦手。親切を受けても冗談や皮肉で返し、好意を素直に認めない。</p>
+          <p>誰かを大切にすることと、その相手を自分の人生に迎え入れることは別だと考えている。</p>
+          <div class="traits"><span class="trait">特殊任務部隊</span><span class="trait">現実主義</span><span class="trait">歴史・文学・医学</span><span class="trait">黒い羽根</span></div>
+        </div>
+        <aside class="person-aside">
+          <div class="aside-label">PERSONAL DATA</div>
+          男性<br>34歳<br>194 cm<br><br>
+          <div class="aside-label">AFFILIATION</div>
+          グラノヴィア共和国<br>特殊任務部隊<br><br>
+          <div class="aside-label">MOTIF</div>
+          黒い羽根<br>生存、記憶、死の気配。
+        </aside>
+      </div>
+      <div class="sealed">
+        <div class="sealed-label">SEALED RECORD / A</div>
+        <button type="button" aria-expanded="false" aria-controls="secret-alexei" onclick="toggleRecord(this,'secret-alexei')">封印された記録を開く　—　過去に関する非公開資料</button>
+        <div class="secret-content" id="secret-alexei">
+          <div class="secret-inner"><div class="secret-paper">
+            <p>幼少期、彼の家庭は幸福だった。父は軍人で、厳格ながら誇り高く、一本筋の通った男だった。家族を愛していたが、かつての自分の過ちを境に少しずつ変わっていった。</p>
+            <p>母は父への依存を深め、精神的な支えを息子たちに求めるようになる。兄弟もそれぞれ家庭の均衡を保とうとし、アレクセイはいつしか家族全員の感情を引き受ける立場になっていた。</p>
+            <p>崩壊のきっかけは母親の依存だった。家族の中で抑え込まれていた問題が限界に達し、母は彼に父との対立を解決するよう求め続けた。兄弟たちも彼を頼った。</p>
+            <p>彼は家族を守るつもりだった。しかし、父との決定的な対立の末、取り返しのつかない事態を引き起こし、自らの手で家族を終わらせた。家族をあやめたのは彼自身である。</p>
+            <p>彼には選択肢がなかったわけではない。別の道を選ぶ機会は確かにあった。それでも彼は自分の判断を通した。今ではその決断を正当化している。父を憎んでいたはずなのに、最後には父と同じように、自分の信念を他人の人生より優先した。</p>
+            <p>事件の後、彼は家族について語らなくなった。父親の遺したものも、家族の記憶も捨てられないまま、軍人として生きる道を選んだ。</p>
+            <p>自分を善人だとは思っていない。父親に似ていると言われることをひどく嫌い、他人の優しさを素直に受け取れない。誰かに救われる資格が自分にあるとは考えていない。</p>
+          </div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="person reveal" id="sever">
+      <div class="person-head">
+        <div>
+          <div class="person-index">FILE 002　/　THE MOTH</div>
+          <h3 class="person-name">セヴェル・ヴィクトル</h3>
+          <div class="person-latin">SEVER VIKTOR</div>
+        </div>
+        <div class="person-age">34 YEARS OLD<br>GRANOVIA</div>
+      </div>
+      <div class="person-layout">
+        <div class="person-copy">
+          <p>34歳。男性。グラノヴィア軍・特殊任務部隊所属。アレクセイと同じ任務を担う軍人。</p>
+          <p>黒髪に、冷たい印象を与える三白眼の灰色の目。整った顔立ちだが、表情の変化は少ない。眼鏡を常用している。身長は196cm。鍛え上げられた筋肉質な体格で、軍服を着ていても身体の厚みが目立つ。</p>
+          <p>身だしなみは几帳面だが、任務中は袖を無造作にまくることもある。</p>
+          <p>物腰は穏やかで、常に丁寧な口調を崩さない。礼儀正しく、知的で、感情を表に出すことが少ない。状況を冷静に分析し、合理性を重視する現実主義者。</p>
+          <p>他人との距離を一定に保ち、必要以上に親しくなろうとしない。誰に対しても公平に接する一方、他人の感情に深入りすることを避けている。</p>
+          <p>言葉は落ち着いた自然な表現を使う。荒い言葉遣いはほとんどせず、皮肉も丁寧な言葉の中に含ませる。</p>
+          <div class="traits"><span class="trait">特殊任務部隊</span><span class="trait">合理主義</span><span class="trait">丁寧な口調</span><span class="trait">蛾</span></div>
+        </div>
+        <aside class="person-aside">
+          <div class="aside-label">PERSONAL DATA</div>
+          男性<br>34歳<br>196 cm<br><br>
+          <div class="aside-label">AFFILIATION</div>
+          グラノヴィア軍<br>特殊任務部隊<br><br>
+          <div class="aside-label">MOTIF</div>
+          蛾<br>光への誘引、脆さ、繰り返される選択。
+        </aside>
+      </div>
+      <div class="sealed">
+        <div class="sealed-label">SEALED RECORD / B</div>
+        <button type="button" aria-expanded="false" aria-controls="secret-sever" onclick="toggleRecord(this,'secret-sever')">封印された記録を開く　—　過去に関する非公開資料</button>
+        <div class="secret-content" id="secret-sever">
+          <div class="secret-inner"><div class="secret-paper">
+            <p>幼少期の記憶がほとんどない。家族も故郷と呼べる場所もなく、施設を転々としながら成長した。彼にとって家族とは、最初から存在しなかったものに近い。誰かに愛された記憶も、誰かを恨む理由もない。</p>
+            <p>彼が初めて自分の居場所を得たのは、軍に入ってからだった。仲間と過ごす時間を家族のように感じていた時期もある。しかし、ある任務で部隊の人間を全員失い、彼だけが生き残った。彼はその出来事を誰にも詳しく語らない。</p>
+            <p>当時、彼は仲間を安心させるために嘘をついた。状況は問題ない、救援は来る、全員無事に帰れる。そう信じさせるための言葉だった。</p>
+            <p>だが、その言葉を信じた者たちは帰らなかった。彼には別の言葉を選ぶ機会があった。それでも、彼は真実を告げなかった。</p>
+            <p>彼は自分の嘘を悔いている。しかし、それを過ちだったとは認めきれない。あのとき別の言葉を選んでも結果は変わらなかったはずだと、何度も自分に言い聞かせている。</p>
+            <p>現在も強い罪悪感を抱えている。何かを成し遂げても、自分には幸せになる資格がないと思っている。それでも日常を崩さず、誰にも悟らせない。</p>
+            <p>自分を責める一方で、自分の判断を否定することもできない。</p>
+          </div></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="afterword">
+    <div class="section-head reveal">
+      <div class="section-no">END OF EXTRACT / 003</div>
+      <h2 class="section-title">The Same Winter</h2>
+      <div class="section-caption">記録の余白</div>
+    </div>
+    <div class="afterword reveal">
+      アレクセイが自分の罪を正面から背負っているのに対し、<br>
+      セヴェルは罪を理屈で包み込み、必要だったと説明し続ける。<br><br>
+      互いの価値観は異なる。<br>
+      それでも、同じ場所で同じ任務を担っている。
+      <div class="last-line">The snow keeps what the ashes cannot.</div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <a href="index.html">← RETURN TO THE LIBRARY</a><br>
+  THE VEILED LIBRARY　/　ASHES BENEATH<br>
+  <span style="font-family:'Shippori Mincho',serif;font-size:9px;letter-spacing:2px">ALL RECORDS PRESERVED</span>
+</footer>
+
+<script>
+// 静かな降雪と、ゆっくり漂う灰
+(function(){
+  const field=document.getElementById('particles');
+  if(!field)return;
+  for(let i=0;i<38;i++){
+    const p=document.createElement('i');
+    p.className='particle'+(i%5===0?' ash':'');
+    p.style.left=(Math.random()*100)+'%';
+    p.style.animationDuration=(11+Math.random()*19)+'s';
+    p.style.animationDelay=(-Math.random()*25)+'s';
+    p.style.setProperty('--drift',(Math.random()*100-50)+'px');
+    p.style.opacity=(.2+Math.random()*.45).toFixed(2);
+    field.appendChild(p);
+  }
+})();
+
+// スクロールに合わせて文章と罫線を静かに出現させる
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal,.rule').forEach(el=>observer.observe(el));
+
+// 封印された記録の開閉
+function toggleRecord(button,id){
+  const panel=document.getElementById(id);
+  const isOpen=button.getAttribute('aria-expanded')==='true';
+  button.setAttribute('aria-expanded',String(!isOpen));
+  panel.classList.toggle('open',!isOpen);
 }
-
-.brand {
-  color: var(--gold);
-  font: 17px 'Cormorant Garamond', serif;
-  letter-spacing: 3px;
-}
-
-.back {
-  font-size: 10px;
-  color: var(--muted);
-  letter-spacing: 1px;
-}
-
-.hero {
-  min-height: 88vh;
-  padding: 100px 25px 85px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  background:
-    linear-gradient(180deg, rgba(17,21,22,.15), #111516 95%),
-    radial-gradient(ellipse at 50% 35%, #354044 0%, #20282b 35%, #111516 78%);
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  width: 300px;
-  height: 300px;
-  border: 1px solid rgba(170,152,116,.18);
-  border-radius: 50%;
-  animation: slowturn 65s linear infinite;
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  width: 230px;
-  height: 230px;
-  border: 1px solid rgba(170,152,116,.12);
-  border-radius: 50%;
-  animation: slowturn 45s linear infinite reverse;
-}
-
-@keyframes slowturn {
-  to { transform: rotate(360deg); }
-}
-
-.hero > * { position: relative; z-index: 1; }
-
-.eyebrow {
-  font: 12px 'Cormorant Garamond', serif;
-  letter-spacing: 5px;
-  color: var(--gold);
-}
-
-.hero h1 {
-  font: 300 clamp(42px, 11vw, 75px)/1.15 'Cormorant Garamond', serif;
-  letter-spacing: 5px;
-  margin: 28px 0 12px;
-  animation: appear 2s ease both;
-}
-
-.subtitle {
-  color: var(--gold);
-  font-size: 12px;
-  letter-spacing: 3px;
-}
-
-.hero-line {
-  width: 45px;
-  height: 1px;
-  background: var(--gold);
-  margin: 35px auto;
-  opacity: .7;
-}
-
-.hero-copy {
-  font-size: 13px;
-  color: #c4c3bb;
-  line-height: 2.7;
-  letter-spacing: 1px;
-}
-
-.scroll-note {
-  position: absolute;
-  bottom: 25px;
-  color: var(--gold);
-  font: 11px 'Cormorant Garamond', serif;
-  letter-spacing: 3px;
-}
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-main section {
-  padding: 85px 8%;
-}
-
-.heading {
-  font: 300 30px 'Cormorant Garamond', serif;
-  color: var(--gold);
-  letter-spacing: 4px;
-}
-
-.small-heading {
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 3px;
-  margin-bottom: 35px;
-}
-
-.introduction {
-  max-width: 570px;
-  margin: auto;
-  text-align: center;
-  color: #c4c0b6;
-  font-size: 13px;
-  line-height: 2.8;
-}
-
-.motif {
-  text-align: center;
-  padding: 45px 10px;
-  color: #aaa18f;
-  font-size: 12px;
-  letter-spacing: 2px;
-}
-
-.motif span {
-  display: block;
-  color: var(--gold);
-  font: 25px 'Cormorant Garamond', serif;
-  margin-bottom: 12px;
-}
-
-.personnel {
-  background: #191d1e;
-}
-
-.profile {
-  margin: 0 auto 65px;
-  max-width: 680px;
-  border-top: 1px solid var(--line);
-  padding-top: 30px;
-}
-
-.profile:last-child { margin-bottom: 0; }
-
-.record-no {
-  font: 12px 'Cormorant Garamond', serif;
-  letter-spacing: 3px;
-  color: var(--gold);
-}
-
-.profile h2 {
-  font-size: 24px;
-  font-weight: 400;
-  margin-top: 12px;
-  letter-spacing: 2px;
-}
-
-.profile .roman {
-  font: 15px 'Cormorant Garamond', serif;
-  color: var(--gold);
-  letter-spacing: 3px;
-  margin-bottom: 25px;
-}
-
-.profile p {
-  color: #c3c0b8;
-  font-size: 12px;
-  margin: 15px 0;
-  line-height: 2.4;
-}
-
-.facts {
-  border-left: 1px solid var(--gold);
-  padding: 8px 0 8px 17px;
-  margin: 25px 0;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 2.4;
-}
-
-.sealed {
-  margin-top: 32px;
-  border-top: 1px solid #393b37;
-  padding-top: 22px;
-}
-
-.sealed-label {
-  font: 11px 'Cormorant Garamond', serif;
-  color: var(--gold);
-  letter-spacing: 3px;
-}
-
-.sealed button {
-  width: 100%;
-  margin-top: 16px;
-  padding: 15px;
-  background: transparent;
-  color: #c5b99f;
-  border: 1px solid #71664f;
-  font-family: inherit;
-  font-size: 12px;
-  letter-spacing: 2px;
-  text-align: left;
-  cursor: pointer;
-  transition: background .4s, border-color .4s;
-}
-
-.sealed button:active {
-  background: #282923;
-}
-
-.sealed button::after {
-  content: "＋";
-  float: right;
-  color: var(--gold);
-}
-
-.sealed button[aria-expanded="true"]::after {
-  content: "－";
-}
-
-.secret-conte
+</script>
+</body>
+</html>
