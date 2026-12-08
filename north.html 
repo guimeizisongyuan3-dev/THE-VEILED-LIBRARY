@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashes Beneath | The Veiled Library</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #111516;
+  --panel: #1a1e1f;
+  --gold: #aa9874;
+  --text: #e1ddd3;
+  --muted: #9b9b94;
+  --line: #45443d;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Shippori Mincho', serif;
+  line-height: 2;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.topbar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 19px 7%;
+  border-bottom: 1px solid var(--line);
+  background: rgba(17,21,22,.95);
+}
+
+.brand {
+  color: var(--gold);
+  font: 17px 'Cormorant Garamond', serif;
+  letter-spacing: 3px;
+}
+
+.back {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.hero {
+  min-height: 88vh;
+  padding: 100px 25px 85px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(17,21,22,.15), #111516 95%),
+    radial-gradient(ellipse at 50% 35%, #354044 0%, #20282b 35%, #111516 78%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(170,152,116,.18);
+  border-radius: 50%;
+  animation: slowturn 65s linear infinite;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  border: 1px solid rgba(170,152,116,.12);
+  border-radius: 50%;
+  animation: slowturn 45s linear infinite reverse;
+}
+
+@keyframes slowturn {
+  to { transform: rotate(360deg); }
+}
+
+.hero > * { position: relative; z-index: 1; }
+
+.eyebrow {
+  font: 12px 'Cormorant Garamond', serif;
+  letter-spacing: 5px;
+  color: var(--gold);
+}
+
+.hero h1 {
+  font: 300 clamp(42px, 11vw, 75px)/1.15 'Cormorant Garamond', serif;
+  letter-spacing: 5px;
+  margin: 28px 0 12px;
+  animation: appear 2s ease both;
+}
+
+.subtitle {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.hero-line {
+  width: 45px;
+  height: 1px;
+  background: var(--gold);
+  margin: 35px auto;
+  opacity: .7;
+}
+
+.hero-copy {
+  font-size: 13px;
+  color: #c4c3bb;
+  line-height: 2.7;
+  letter-spacing: 1px;
+}
+
+.scroll-note {
+  position: absolute;
+  bottom: 25px;
+  color: var(--gold);
+  font: 11px 'Cormorant Garamond', serif;
+  letter-spacing: 3px;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+main section {
+  padding: 85px 8%;
+}
+
+.heading {
+  font: 300 30px 'Cormorant Garamond', serif;
+  color: var(--gold);
+  letter-spacing: 4px;
+}
+
+.small-heading {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-bottom: 35px;
+}
+
+.introduction {
+  max-width: 570px;
+  margin: auto;
+  text-align: center;
+  color: #c4c0b6;
+  font-size: 13px;
+  line-height: 2.8;
+}
+
+.motif {
+  text-align: center;
+  padding: 45px 10px;
+  color: #aaa18f;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.motif span {
+  display: block;
+  color: var(--gold);
+  font: 25px 'Cormorant Garamond', serif;
+  margin-bottom: 12px;
+}
+
+.personnel {
+  background: #191d1e;
+}
+
+.profile {
+  margin: 0 auto 65px;
+  max-width: 680px;
+  border-top: 1px solid var(--line);
+  padding-top: 30px;
+}
+
+.profile:last-child { margin-bottom: 0; }
+
+.record-no {
+  font: 12px 'Cormorant Garamond', serif;
+  letter-spacing: 3px;
+  color: var(--gold);
+}
+
+.profile h2 {
+  font-size: 24px;
+  font-weight: 400;
+  margin-top: 12px;
+  letter-spacing: 2px;
+}
+
+.profile .roman {
+  font: 15px 'Cormorant Garamond', serif;
+  color: var(--gold);
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.profile p {
+  color: #c3c0b8;
+  font-size: 12px;
+  margin: 15px 0;
+  line-height: 2.4;
+}
+
+.facts {
+  border-left: 1px solid var(--gold);
+  padding: 8px 0 8px 17px;
+  margin: 25px 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 2.4;
+}
+
+.sealed {
+  margin-top: 32px;
+  border-top: 1px solid #393b37;
+  padding-top: 22px;
+}
+
+.sealed-label {
+  font: 11px 'Cormorant Garamond', serif;
+  color: var(--gold);
+  letter-spacing: 3px;
+}
+
+.sealed button {
+  width: 100%;
+  margin-top: 16px;
+  padding: 15px;
+  background: transparent;
+  color: #c5b99f;
+  border: 1px solid #71664f;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-align: left;
+  cursor: pointer;
+  transition: background .4s, border-color .4s;
+}
+
+.sealed button:active {
+  background: #282923;
+}
+
+.sealed button::after {
+  content: "＋";
+  float: right;
+  color: var(--gold);
+}
+
+.sealed button[aria-expanded="true"]::after {
+  content: "－";
+}
+
+.secret-conte
