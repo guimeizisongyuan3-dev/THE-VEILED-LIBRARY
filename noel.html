@@ -1,0 +1,787 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10172b">
+<title>THE NEVERENDING NOEL</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Noto+Serif+JP:wght@300;400;500&display=swap');
+
+:root {
+  --night:#10172b;
+  --deep:#151e35;
+  --blue:#283652;
+  --gold:#c8ad78;
+  --pale:#e9dfc9;
+  --white:#f2eee5;
+  --muted:#a9a9b0;
+  --red:#854c50;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  background:
+    radial-gradient(ellipse at 50% 0%,#26334e 0%,transparent 48%),
+    linear-gradient(180deg,#10172b,#151b2d 48%,#101626);
+  color:var(--white);
+  font-family:'Noto Serif JP',serif;
+  font-weight:300;
+  line-height:2.1;
+  overflow-x:hidden;
+}
+a { color:inherit; text-decoration:none; }
+::selection { background:#b99d68; color:#10172b; }
+
+/* 背景の雪と光 */
+#sky {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:0;
+}
+.snow {
+  position:absolute;
+  top:-20px;
+  width:3px;height:3px;
+  border-radius:50%;
+  background:#e8e5dc;
+  opacity:.28;
+  animation: snowfall linear infinite;
+}
+@keyframes snowfall {
+  to { transform:translate3d(45px,110vh,0); }
+}
+.glow {
+  position:absolute;
+  width:180px;height:180px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(210,190,145,.10),transparent 70%);
+  animation:drift 18s ease-in-out infinite alternate;
+}
+.glow.one { top:14%;left:-80px; }
+.glow.two { top:55%;right:-90px;animation-delay:-8s; }
+@keyframes drift {
+  from { transform:translateY(-20px);opacity:.35; }
+  to { transform:translateY(35px);opacity:.7; }
+}
+main,header,footer,nav { position:relative;z-index:1; }
+
+/* 共通 */
+.wrap { width:min(900px,88%); margin:auto; }
+.eyebrow {
+  color:var(--gold);
+  font-family:'Cormorant Garamond',serif;
+  letter-spacing:.28em;
+  font-size:12px;
+  text-transform:uppercase;
+}
+.section { padding:110px 0; }
+.section-title {
+  text-align:center;
+  margin-bottom:55px;
+}
+.section-title h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-weight:300;
+  letter-spacing:.16em;
+  font-size:clamp(30px,5vw,43px);
+  margin:8px 0;
+}
+.section-title p {
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:.18em;
+}
+.gold-line {
+  width:65px;height:1px;
+  background:var(--gold);
+  margin:24px auto;
+  opacity:.7;
+}
+p { margin:0 0 1.2em; }
+.jp-text { font-size:13px; line-height:2.5; color:#d2d0ce; }
+.en-text {
+  font-family:'Cormorant Garamond',serif;
+  color:#b9a77f;
+  letter-spacing:.12em;
+}
+
+/* ヘッダー */
+header {
+  position:absolute;
+  top:0;left:0;width:100%;
+  padding:22px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid rgba(200,173,120,.18);
+}
+.logo {
+  font-family:'Cormorant Garamond',serif;
+  letter-spacing:.2em;
+  font-size:14px;
+  color:var(--pale);
+}
+nav { display:flex;gap:20px; }
+nav a {
+  font-family:'Cormorant Garamond',serif;
+  color:#c7c2b8;
+  font-size:12px;
+  letter-spacing:.12em;
+  transition:.3s;
+}
+nav a:hover { color:var(--gold); }
+
+/* メインビジュアル */
+.hero {
+  min-height:690px;
+  height:94vh;
+  max-height:900px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:90px 20px 50px;
+  overflow:hidden;
+  position:relative;
+}
+.hero:before {
+  content:"";
+  position:absolute;
+  width:min(490px,85vw);
+  height:min(490px,85vw);
+  border:1px solid rgba(204,180,130,.16);
+  border-radius:50%;
+  box-shadow:0 0 70px rgba(210,190,145,.06),inset 0 0 70px rgba(210,190,145,.04);
+  animation:halo 12s ease-in-out infinite alternate;
+}
+.hero:after {
+  content:"";
+  position:absolute;
+  width:min(390px,68vw);
+  height:min(390px,68vw);
+  border:1px solid rgba(204,180,130,.13);
+  border-radius:50%;
+}
+@keyframes halo {
+  from { transform:scale(.96);opacity:.5; }
+  to { transform:scale(1.04);opacity:1; }
+}
+.hero-content { position:relative;z-index:2; }
+.hero-star {
+  color:var(--gold);
+  font-size:23px;
+  display:block;
+  margin-bottom:24px;
+  animation:twinkle 3s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%,100% { opacity:.45;transform:scale(.9); }
+  50% { opacity:1;transform:scale(1.12); }
+}
+.hero h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(37px,8vw,76px);
+  font-weight:300;
+  letter-spacing:.13em;
+  line-height:1.2;
+  margin:0;
+  color:#eee5d4;
+  text-shadow:0 0 30px rgba(225,205,160,.16);
+}
+.hero-sub {
+  margin-top:22px;
+  color:var(--gold);
+  letter-spacing:.3em;
+  font-size:11px;
+}
+.hero-desc {
+  margin:55px auto 0;
+  max-width:530px;
+  font-size:12px;
+  line-height:2.6;
+  color:#c8c6c4;
+}
+.scroll {
+  position:absolute;
+  bottom:32px;
+  left:50%;
+  transform:translateX(-50%);
+  font-family:'Cormorant Garamond',serif;
+  color:#a99b7c;
+  letter-spacing:.2em;
+  font-size:10px;
+}
+.scroll:after {
+  content:"";
+  display:block;
+  height:35px;width:1px;
+  background:linear-gradient(var(--gold),transparent);
+  margin:10px auto 0;
+  animation:scrollLine 2s infinite;
+}
+@keyframes scrollLine {
+  0% { transform:scaleY(.3);transform-origin:top; }
+  50% { transform:scaleY(1); }
+  100% { transform:scaleY(.3);transform-origin:bottom; }
+}
+
+/* 世界観 */
+.world {
+  background:linear-gradient(180deg,rgba(24,34,55,.3),rgba(10,16,29,.4));
+  border-top:1px solid rgba(200,173,120,.12);
+  border-bottom:1px solid rgba(200,173,120,.12);
+}
+.world-frame {
+  border:1px solid rgba(200,173,120,.25);
+  padding:45px clamp(22px,6vw,65px);
+  position:relative;
+}
+.world-frame:before,.world-frame:after {
+  content:"✧";
+  position:absolute;
+  color:var(--gold);
+  font-size:18px;
+  background:var(--night);
+  padding:0 12px;
+}
+.world-frame:before { top:-14px;left:25px; }
+.world-frame:after { bottom:-14px;right:25px; }
+.world-frame p { text-align:justify; }
+.world-frame .opening {
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;
+  text-align:center;
+  color:#e4d4b2;
+  line-height:1.8;
+  margin-bottom:32px;
+}
+
+/* 国々 */
+.kingdom-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+.kingdom {
+  padding:27px 25px;
+  min-height:180px;
+  border-top:1px solid rgba(200,173,120,.45);
+  background:linear-gradient(140deg,rgba(255,255,255,.045),rgba(255,255,255,.008));
+  transition:transform .5s,border-color .5s;
+}
+.kingdom:hover { transform:translateY(-5px);border-color:var(--gold); }
+.kingdom h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:23px;
+  font-weight:400;
+  color:#e4d4b2;
+  margin:0 0 5px;
+}
+.kingdom .jp-name { color:var(--gold);font-size:11px;letter-spacing:.12em; }
+.kingdom p { color:#bdbdc0;font-size:12px;line-height:2.2;margin-top:16px; }
+
+/* 人物 */
+.character-list { display:grid;gap:28px; }
+.character {
+  display:grid;
+  grid-template-columns:160px 1fr;
+  background:linear-gradient(110deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+  border:1px solid rgba(200,173,120,.18);
+  transition:border-color .4s,transform .4s;
+}
+.character:hover { border-color:rgba(200,173,120,.55);transform:translateY(-3px); }
+.character-side {
+  background:linear-gradient(160deg,rgba(177,150,102,.12),rgba(21,30,53,.1));
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:25px 12px;
+  border-right:1px solid rgba(200,173,120,.18);
+  text-align:center;
+}
+.character-side .symbol {
+  font-family:'Cormorant Garamond',serif;
+  color:var(--gold);
+  font-size:35px;
+  line-height:1.2;
+}
+.character-side small {
+  font-family:'Cormorant Garamond',serif;
+  color:#a9a5a0;
+  letter-spacing:.16em;
+  font-size:10px;
+  margin-top:13px;
+}
+.character-main { padding:27px clamp(18px,4vw,35px); }
+.character-main h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:30px;
+  font-weight:400;
+  color:#eee4d1;
+  margin:0;
+  line-height:1.2;
+}
+.character-main .role {
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:.12em;
+  margin:8px 0 18px;
+}
+.character-main p { color:#c6c4c2;font-size:12px;line-height:2.3; }
+.character-main .detail {
+  color:#a9a8aa;
+  font-size:11px;
+  border-top:1px solid rgba(200,173,120,.16);
+  padding-top:14px;
+  margin-top:15px;
+}
+.secret-button {
+  background:transparent;
+  border:1px solid rgba(200,173,120,.42);
+  color:#d5c29b;
+  padding:9px 17px;
+  font-family:'Noto Serif JP',serif;
+  font-size:11px;
+  letter-spacing:.12em;
+  cursor:pointer;
+  transition:.3s;
+  margin-top:12px;
+}
+.secret-button:hover { background:rgba(200,173,120,.12); }
+.secret-content {
+  display:none;
+  border-top:1px solid rgba(200,173,120,.25);
+  margin-top:17px;
+  padding-top:18px;
+  animation:appear .5s ease;
+}
+.secret-content.show { display:block; }
+.secret-content p { color:#c5bda9; }
+.secret-label {
+  color:var(--gold);
+  font-family:'Cormorant Garamond',serif;
+  letter-spacing:.2em;
+  font-size:12px;
+  margin-bottom:10px;
+}
+@keyframes appear {
+  from { opacity:0;transform:translateY(8px); }
+  to { opacity:1;transform:translateY(0); }
+}
+
+/* 歴史 */
+.timeline {
+  max-width:680px;
+  margin:auto;
+  position:relative;
+}
+.timeline:before {
+  content:"";
+  position:absolute;
+  top:8px;bottom:8px;left:100px;
+  width:1px;
+  background:linear-gradient(transparent,var(--gold),rgba(200,173,120,.15),transparent);
+}
+.event {
+  display:grid;
+  grid-template-columns:100px 1fr;
+  gap:30px;
+  margin-bottom:38px;
+  position:relative;
+}
+.event:before {
+  content:"✧";
+  position:absolute;
+  left:94px;top:0;
+  color:var(--gold);
+  background:var(--night);
+  font-size:13px;
+}
+.event time {
+  font-family:'Cormorant Garamond',serif;
+  color:var(--gold);
+  font-size:15px;
+  text-align:right;
+  padding-right:20px;
+}
+.event h3 { font-size:14px;font-weight:400;color:#e8dfd0;margin:0 0 8px; }
+.event p { color:#aaa9ac;font-size:12px;line-height:2.2; }
+
+/* フッター */
+footer {
+  text-align:center;
+  padding:65px 20px 35px;
+  border-top:1px solid rgba(200,173,120,.2);
+  background:rgba(8,13,24,.35);
+}
+footer .mark {
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;
+  letter-spacing:.2em;
+  color:#d7c7a4;
+}
+footer p { font-size:10px;color:#85858b;letter-spacing:.15em;margin-top:18px; }
+.back { display:inline-block;margin-top:22px;color:var(--gold);font-size:11px; }
+
+/* スクロール出現 */
+.reveal {
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity 1s ease,transform 1s ease;
+}
+.reveal.visible { opacity:1;transform:translateY(0); }
+
+@media(max-width:650px) {
+  header { padding:17px 5%; }
+  nav { gap:11px; }
+  nav a { font-size:10px;letter-spacing:.04em; }
+  .logo { font-size:11px;letter-spacing:.1em; }
+  .hero { min-height:650px;height:90vh; }
+  .hero-desc { font-size:11px; }
+  .section { padding:80px 0; }
+  .kingdom-grid { grid-template-columns:1fr;gap:12px; }
+  .kingdom { min-height:auto;padding:23px; }
+  .character { grid-template-columns:1fr; }
+  .character-side {
+    flex-direction:row;
+    justify-content:flex-start;
+    gap:15px;
+    padding:15px 20px;
+    border-right:0;
+    border-bottom:1px solid rgba(200,173,120,.18);
+  }
+  .character-side .symbol { font-size:27px; }
+  .character-side small { margin:0; }
+  .character-main { padding:23px 20px; }
+  .character-main h3 { font-size:27px; }
+  .timeline:before { left:75px; }
+  .event { grid-template-columns:75px 1fr;gap:20px; }
+  .event:before { left:69px; }
+  .event time { font-size:12px;padding-right:14px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    animation-duration:.01ms !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div id="sky">
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+</div>
+
+<header>
+  <a class="logo" href="index.html">THE VEILED LIBRARY</a>
+  <nav>
+    <a href="#world">WORLD</a>
+    <a href="#kingdoms">KINGDOMS</a>
+    <a href="#characters">RECORDS</a>
+    <a href="#history">HISTORY</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-star">✧</span>
+    <div class="eyebrow">A TALE BEYOND MIDNIGHT</div>
+    <h1>THE NEVERENDING<br>NOEL</h1>
+    <div class="hero-sub">終わりのない聖夜</div>
+    <p class="hero-desc">
+      雪は降り止まず、朝は訪れない。<br>
+      星明かりの下、時計の針だけが静かに進む。<br>
+      ここは、終わることのないクリスマスの王国。
+    </p>
+  </div>
+  <div class="scroll">SCROLL TO DISCOVER</div>
+</section>
+
+<section class="section world" id="world">
+  <div class="wrap reveal">
+    <div class="section-title">
+      <div class="eyebrow">THE WORLD</div>
+      <h2>A KINGDOM IN ETERNAL WINTER</h2>
+      <p>世界観</p>
+      <div class="gold-line"></div>
+    </div>
+    <div class="world-frame">
+      <p class="opening">
+        19世紀ヨーロッパを思わせる、古風で幻想的な小国。<br>
+        そこでは、クリスマスの夜が永遠に続いている。
+      </p>
+      <p class="jp-text">
+        雪は絶え間なく降り積もり、夜空には星が瞬く。街には鐘の音が響き、窓辺には蝋燭の灯りが揺れる。華やかな装飾を施された宮殿、銀細工の街灯、甘い菓子の香り。美しい冬の景色は、いつまでも変わることがない。
+      </p>
+      <p class="jp-text">
+        この国では、人形や玩具たちが人間と同じように暮らし、王国や宮廷を築いている。騎士は剣を携え、王は玉座に座り、宮廷では夜ごと舞踏会が開かれる。彼らにとって、それは何ら不思議なことではない。
+      </p>
+      <p class="jp-text">
+        ただし、住人たちは外の世界について語ろうとしない。国の外へ出ようとする者もいない。誰もがこの夜を当然のものとして受け入れている。
+      </p>
+      <p class="jp-text">
+        毎夜、決まった時刻に響く鐘。十二時を告げる音が鳴ると、玩具たちは目を覚ます。兵隊たちは行進を始め、街の片隅では小さな歯車が動き出す。
+      </p>
+      <p class="jp-text">
+        その夜も、雪は降っていた。まるで、何かを覆い隠すように。
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="kingdoms">
+  <div class="wrap reveal">
+    <div class="section-title">
+      <div class="eyebrow">THE REALMS</div>
+      <h2>FOUR KINGDOMS</h2>
+      <p>雪夜に存在する四つの領域</p>
+      <div class="gold-line"></div>
+    </div>
+    <div class="kingdom-grid">
+      <article class="kingdom">
+        <div class="en-text">THE TOY KINGDOM</div>
+        <h3>玩具の王国</h3>
+        <p>騎士や玩具の兵隊たちが暮らす、整然とした街並みと美しい城を持つ王国。毎晩、決まった時刻に兵隊たちが行進する。誰も命令していない夜でさえ、彼らは歩みを止めない。</p>
+      </article>
+      <article class="kingdom">
+        <div class="en-text">THE MOUSE EMPIRE</div>
+        <h3>鼠の帝国</h3>
+        <p>ロルフが治める地下の巨大な帝国。壁の裏や床下には無数の通路が伸び、地上の出来事を見渡している。王宮には七つの玉座が並ぶが、王が座るのは一つだけ。</p>
+      </article>
+      <article class="kingdom">
+        <div class="en-text">THE SUGAR PLUM COURT</div>
+        <h3>砂糖菓子の国</h3>
+        <p>甘い菓子と花々に彩られた、華やかな宮廷の国。祝宴と舞踏会が毎晩開かれ、住人たちは飽きることなく踊り続ける。食べ物は尽きないが、誰も満腹にならない。</p>
+      </article>
+      <article class="kingdom">
+        <div class="en-text">THE FROSTWOOD</div>
+        <h3>雪の森と氷の宮殿</h3>
+        <p>イグルが治める、果てのない雪の森。森の奥には美しい氷の宮殿が建つ。道は歩くたびに姿を変え、同じ場所へ戻ってしまうことがある。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="characters">
+  <div class="wrap reveal">
+    <div class="section-title">
+      <div class="eyebrow">THE INHABITANTS</div>
+      <h2>CHARACTER RECORDS</h2>
+      <p>王国に名を刻む者たち</p>
+      <div class="gold-line"></div>
+    </div>
+
+    <div class="character-list">
+
+      <article class="character">
+        <div class="character-side">
+          <span class="symbol">Ⅰ</span>
+          <small>THE PRINCE</small>
+        </div>
+        <div class="character-main">
+          <h3>Kaspar</h3>
+          <div class="role">カスパル ｜ 玩具の王国・王子</div>
+          <p>端正で精悍な顔立ちの男性。短く整えられた濃紺の髪と重めの前髪、深い青色の瞳、白い肌。古典的な軍服を纏い、常に背筋の伸びた隙のない立ち姿を保つ。</p>
+          <p>厳格で実直、生真面目。規律と責任を重んじ、嘘をつかず、一度交わした約束は必ず守る。稀に柔らかな微笑みを見せる。</p>
+          <p class="detail">誠実であることと、相手の望みを叶えることは別だと考えている。沈黙や婉曲表現によって重要な事実を伏せることもある。</p>
+          <button class="secret-button" onclick="toggleSecret(this)">＋ 裏設定を読む</button>
+          <div class="secret-content">
+            <div class="secret-label">BEHIND THE RECORD</div>
+            <p>かつて鼠の王との戦いで呪いを受け、くるみ割り人形の姿に変えられた。外見だけでなく、王子としての権威や本来の力も封じられ、長い年月を人形として過ごした。</p>
+            <p>クレアとの出会いによって呪いは解け、現在は人間の姿を取り戻している。しかし、鼠の王との因縁は終わっていない。カスパル自身もまた、この国の秘密を知っている可能性がある。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="character">
+        <div class="character-side">
+          <span class="symbol">Ⅱ</span>
+          <small>THE DOLLMAKER</small>
+        </div>
+        <div class="character-main">
+          <h3>Elias</h3>
+          <div class="role">エリアス ｜ 人形職人</div>
+          <p>灰金色の髪と金色の瞳。手袋を身につけ、懐中時計を携える人形職人。静かな佇まいと、どこか底の知れない雰囲気を持つ。</p>
+          <p>カスパルの呪いを解く方法を探し続けていた人物。長い年月を費やし、呪いを解く鍵となる人物を探していた。</p>
+          <p class="detail">クリスマスの贈り物として、クレアのもとへ一体のくるみ割り人形を届けた。</p>
+          <button class="secret-button" onclick="toggleSecret(this)">＋ 裏設定を読む</button>
+          <div class="secret-content">
+            <div class="secret-label">BEHIND THE RECORD</div>
+            <p>エリアスはカスパルの帰還を諦めなかった。王国で彼の存在を忘れようとする者が現れても、呪いを解く手段を探し続けていた。</p>
+            <p>やがてクレアに目をつけ、クリスマスの贈り物として人形を届ける。今回の出来事は偶然ではない。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="character">
+        <div class="character-side">
+          <span class="symbol">Ⅲ</span>
+          <small>THE MOUSE KING</small>
+        </div>
+        <div class="character-main">
+          <h3>Rolf</h3>
+          <div class="role">ロルフ ｜ 鼠の帝国・王</div>
+          <p>濃い灰色の無造作なウルフカットに、深紅の瞳。筋肉質で長身、威圧感のある端正な容姿。黒と深紅の豪奢な王族の礼装を纏い、七つの宝石を嵌めた指輪を愛用する。</p>
+          <p>傲慢で尊大、気まぐれで支配欲が強い。芝居がかった優雅な振る舞いと、他者を見下すような尊大な口調が特徴。自らの王権に絶対の自信を持ち、何事も思い通りに進めようとする。</p>
+          <p class="detail">玩具の王国と長年争い続けており、カスパルを激しく敵視している。</p>
+          <button class="secret-button" onclick="toggleSecret(this)">＋ 裏設定を読む</button>
+          <div class="secret-content">
+            <div class="secret-label">BEHIND THE RECORD</div>
+            <p>鼠の帝国の王宮には七つの玉座が並んでいる。しかし、王が座るのはそのうちの一つだけ。残る六つが何を意味するのか、知る者は少ない。</p>
+            <p>地下に張り巡らされた通路は、地上の出来事をことごとく見渡している。ロルフの目が届かない場所は、この国には存在しないのかもしれない。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="character">
+        <div class="character-side">
+          <span class="symbol">Ⅳ</span>
+          <small>THE COURT KNIGHT</small>
+        </div>
+        <div class="character-main">
+          <h3>Cyril</h3>
+          <div class="role">シリル ｜ 砂糖菓子の国・宮廷騎士</div>
+          <p>赤髪と黒の瞳を持つ、優美で端正な青年。しなやかで均整の取れた体格。華やかな宮廷衣装を纏い、優雅な身のこなしと柔らかな微笑みを絶やさない。</p>
+          <p>剣術と舞踏に長け、舞踏会や祝祭では中心人物として振る舞う。社交の場では誰からも愛され、華やかな宮廷の秩序を守る役目を担っている。</p>
+          <p class="detail">軽やかな冗談や甘い言葉を好み、誰に対しても親切に接する。</p>
+          <button class="secret-button" onclick="toggleSecret(this)">＋ 裏設定を読む</button>
+          <div class="secret-content">
+            <div class="secret-label">BEHIND THE RECORD</div>
+            <p>人の感情や関係性を観察することに長け、対立する者同士を巧みに操る。優しさも親愛も、必要とあらば演じてみせる。</p>
+            <p>美しいものを愛する一方で、それが壊れていく様子にも奇妙な関心を抱いている。彼にとって、舞踏会の微笑みと剣を交える瞬間に大きな違いはないのかもしれない。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="character">
+        <div class="character-side">
+          <span class="symbol">Ⅴ</span>
+          <small>THE FROST KING</small>
+        </div>
+        <div class="character-main">
+          <h3>Igle</h3>
+          <div class="role">イグル ｜ 雪の森と氷の宮殿・王</div>
+          <p>淡い銀白色の髪に、氷のような灰の瞳。銀の刺繍が施された王族の衣装を纏う。雪の森と冬の精霊たちを治める王であり、森の奥にある氷の宮殿に住んでいる。</p>
+          <p>寡黙で冷静。誰に対しても淡々としており、必要以上に他者と関わろうとしない。物事を見透かすような鋭い観察眼を持つ。</p>
+          <p class="detail">何かを守っているようだが、その理由を語ることはない。</p>
+          <button class="secret-button" onclick="toggleSecret(this)">＋ 裏設定を読む</button>
+          <div class="secret-content">
+            <div class="secret-label">BEHIND THE RECORD</div>
+            <p>雪の森では、道が歩くたびに変わる。同じ場所へ戻ってしまうこともあれば、見覚えのない景色へ辿り着くこともある。</p>
+            <p>イグルが何を守っているのか、氷の宮殿の奥に何があるのか。それを知る者は、ほとんどいない。</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="history">
+  <div class="wrap reveal">
+    <div class="section-title">
+      <div class="eyebrow">CHRONICLE</div>
+      <h2>BEFORE THE NOEL</h2>
+      <p>この夜に至るまでの記録</p>
+      <div class="gold-line"></div>
+    </div>
+    <div class="timeline">
+      <div class="event">
+        <time>遠い昔</time>
+        <div>
+          <h3>二つの王国の対立</h3>
+          <p>玩具の王国と地下の鼠の帝国は、長い年月にわたって争い続けていた。</p>
+        </div>
+      </div>
+      <div class="event">
+        <time>その後</time>
+        <div>
+          <h3>王子にかけられた呪い</h3>
+          <p>玩具の王国の王子カスパルは、戦いの中で鼠の王と直接対峙する。しかし敗北し、くるみ割り人形の姿へと変えられてしまう。王子としての記憶と力も一部を封じられ、長い年月を人形として過ごすことになる。</p>
+        </div>
+      </div>
+      <div class="event">
+        <time>長い年月</time>
+        <div>
+          <h3>人形職人の探求</h3>
+          <p>王国ではカスパルの帰還を諦める者も現れた。それでもエリアスだけは呪いを解く方法を探し続け、鍵となる人物を探していた。</p>
+        </div>
+      </div>
+      <div class="event">
+        <time>クリスマス</time>
+        <div>
+          <h3>ひとつの贈り物</h3>
+          <p>エリアスはクレアに目をつけ、クリスマスの贈り物として一体のくるみ割り人形を届ける。差出人の名は、明かされないまま。</p>
+        </div>
+      </div>
+      <div class="event">
+        <time>午前零時</time>
+        <div>
+          <h3>動き出す玩具たち</h3>
+          <p>十二時の鐘を合図に、おもちゃたちが動き出す。やがて鼠の軍勢が押し寄せ、静かな夜は一変する。</p>
+        </div>
+      </div>
+      <div class="event">
+        <time>その夜</time>
+        <div>
+          <h3>雪と菓子の王国へ</h3>
+          <p>気がつけば、クレアは見知らぬ王国にいた。雪とお菓子に彩られた、終わることのない聖夜。その出会いを境に、カスパルの呪いは解かれる。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="mark">THE NEVERENDING NOEL</div>
+  <p>THE VEILED LIBRARY ・ A TALE BEYOND MIDNIGHT</p>
+  <a class="back" href="index.html">← RETURN TO THE LIBRARY</a>
+</footer>
+
+<script>
+/* 控えめな雪 */
+const sky = document.getElementById('sky');
+for(let i=0;i<55;i++){
+  const flake=document.createElement('i');
+  flake.className='snow';
+  flake.style.left=Math.random()*100+'%';
+  flake.style.animationDuration=(12+Math.random()*22)+'s';
+  flake.style.animationDelay=(-Math.random()*25)+'s';
+  flake.style.opacity=(.10+Math.random()*.25);
+  const size=1+Math.random()*2.5;
+  flake.style.width=size+'px';
+  flake.style.height=size+'px';
+  sky.appendChild(flake);
+}
+
+/* スクロールで静かに現れる */
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+/* 人物ごとの裏設定 */
+function toggleSecret(button){
+  const content=button.nextElementSibling;
+  const opened=content.classList.toggle('show');
+  button.textContent=opened?'− 裏設定を閉じる':'＋ 裏設定を読む';
+}
+</script>
+</body>
+</html>
