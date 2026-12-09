@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111522">
+<title>LUNATIA ACADEMY | THE VEILED LIBRARY</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Noto+Serif+JP:wght@300;400;500&display=swap');
+:root{
+ --ink:#111522;--ink2:#191d2d;--violet:#302b43;--silver:#aaa5bb;
+ --pale:#e7e2dc;--gold:#b9a77d;--muted:#aaa8ae;--line:rgba(185,167,125,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--pale);font-family:'Noto Serif JP',serif;font-weight:300;line-height:2;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:#aaa1c5;color:#111522}
+#atmosphere{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.ambient{position:absolute;border:1px solid rgba(174,165,196,.08);border-radius:50%;animation:orbit 70s linear infinite}
+.ambient.a{width:460px;height:460px;top:12%;left:-270px}
+.ambient.b{width:620px;height:620px;right:-430px;top:48%;animation-direction:reverse}
+.ambient:before,.ambient:after{content:"";position:absolute;border:1px solid rgba(185,167,125,.08);border-radius:50%;inset:34px}
+.ambient:after{inset:95px}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.particle{position:absolute;width:2px;height:2px;border-radius:50%;background:#c4bdd4;opacity:.22;animation:float var(--duration) ease-in-out infinite alternate}
+@keyframes float{from{transform:translate3d(0,0,0);opacity:.08}to{transform:translate3d(var(--dx),-45px,0);opacity:.38}}
+header,main,footer{position:relative;z-index:1}
+header{height:70px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(185,167,125,.16);background:rgba(14,18,30,.45)}
+.logo{font:400 13px 'Cormorant Garamond',serif;letter-spacing:.2em;color:#ddd5c5}
+nav{display:flex;gap:23px}
+nav a{font:400 12px 'Cormorant Garamond',serif;letter-spacing:.12em;color:#bcb8bd;transition:.3s}
+nav a:hover{color:var(--gold)}
+.wrap{width:min(920px,88%);margin:auto}
+.hero{min-height:710px;height:92vh;max-height:920px;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:90px 20px 65px}
+.hero:before{content:"";position:absolute;width:min(540px,88vw);height:min(540px,88vw);border:1px solid rgba(174,165,196,.19);border-radius:50%;box-shadow:0 0 90px rgba(128,117,163,.07),inset 0 0 90px rgba(128,117,163,.04);animation:breath 9s ease-in-out infinite alternate}
+.hero:after{content:"";position:absolute;width:min(420px,68vw);height:min(420px,68vw);border:1px solid rgba(185,167,125,.15);border-radius:50%}
+@keyframes breath{to{transform:scale(1.035);opacity:.55}}
+.hero-inner{position:relative;z-index:2}
+.sig{font:300 22px 'Cormorant Garamond',serif;color:var(--gold);letter-spacing:.4em;display:block;margin-bottom:22px;animation:glimmer 4s ease-in-out infinite}
+@keyframes glimmer{50%{opacity:.4;text-shadow:0 0 20px #aaa1c5}}
+.eyebrow{font:400 12px 'Cormorant Garamond',serif;letter-spacing:.34em;text-transform:uppercase;color:var(--silver)}
+h1{font:300 clamp(42px,8vw,82px)/1.05 'Cormorant Garamond',serif;letter-spacing:.15em;margin:18px 0 12px;color:#e7e1d9;text-shadow:0 0 35px rgba(174,165,196,.13)}
+.hero-jp{font-size:12px;letter-spacing:.32em;color:var(--gold)}
+.hero-copy{max-width:560px;margin:48px auto 0;font-size:12px;line-height:2.8;color:#c3c0c5}
+.scroll{position:absolute;bottom:27px;left:50%;transform:translateX(-50%);font:11px 'Cormorant Garamond',serif;letter-spacing:.25em;color:#aaa1b1}
+.scroll:after{content:"";display:block;width:1px;height:36px;margin:10px auto 0;background:linear-gradient(var(--gold),transparent);animation:scroll 2s ease-in-out infinite}
+@keyframes scroll{50%{transform:scaleY(.45);transform-origin:top}}
+.section{padding:105px 0}
+.section.alt{background:linear-gradient(180deg,rgba(39,35,57,.34),rgba(20,24,39,.2));border-top:1px solid rgba(185,167,125,.11);border-bottom:1px solid rgba(185,167,125,.11)}
+.heading{text-align:center;margin-bottom:52px}
+.heading .en{font:300 clamp(30px,5vw,43px) 'Cormorant Garamond',serif;letter-spacing:.16em;color:#e4ded7}
+.heading .jp{font-size:11px;letter-spacing:.2em;color:var(--muted);margin-top:8px}
+.rule{width:58px;height:1px;background:var(--gold);margin:22px auto;opacity:.75}
+.frame{position:relative;border:1px solid var(--line);padding:clamp(25px,5vw,55px);background:linear-gradient(135deg,rgba(255,255,255,.025),rgba(255,255,255,.005))}
+.frame:before,.frame:after{content:"✧";position:absolute;color:var(--gold);font-size:16px;background:var(--ink2);padding:0 10px}
+.frame:before{top:-14px;left:24px}.frame:after{bottom:-14px;right:24px}
+.lead{font:300 21px/1.9 'Cormorant Garamond','Noto Serif JP',serif;text-align:center;color:#ded6c8;margin:0 0 28px}
+.jptext{font-size:12px;line-height:2.6;color:#c3c0c3;margin:0 0 1.35em}
+.academy-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.info-card{padding:25px 25px 23px;border-top:1px solid rgba(185,167,125,.48);background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.008));transition:transform .45s,border-color .45s}
+.info-card:hover{transform:translateY(-4px);border-color:var(--silver)}
+.info-card .number{font:300 12px 'Cormorant Garamond',serif;letter-spacing:.2em;color:var(--gold)}
+.info-card h3{font:400 23px 'Cormorant Garamond',serif;color:#e2daca;margin:5px 0 12px}
+.info-card p{font-size:11px;line-height:2.25;color:#b7b4bb;margin:0}
+.records{display:grid;gap:25px}
+.record{display:grid;grid-template-columns:155px 1fr;border:1px solid rgba(185,167,125,.2);background:linear-gradient(110deg,rgba(255,255,255,.04),rgba(255,255,255,.008));transition:border-color .4s,transform .4s}
+.record:hover{border-color:rgba(185,167,125,.55);transform:translateY(-2px)}
+.record-side{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:22px 12px;background:linear-gradient(160deg,rgba(174,165,196,.10),rgba(20,24,39,.12));border-right:1px solid rgba(185,167,125,.17)}
+.record-side .roman{font:300 34px 'Cormorant Garamond',serif;color:var(--silver)}
+.record-side small{font:400 10px 'Cormorant Garamond',serif;letter-spacing:.17em;color:#aaa5ad;margin-top:9px}
+.record-main{padding:26px clamp(18px,4vw,34px)}
+.record-main h3{font:400 30px/1.2 'Cormorant Garamond',serif;color:#e8e1d7;margin:0}
+.record-main .sub{font-size:11px;color:var(--gold);letter-spacing:.1em;margin:8px 0 17px}
+.record-main p{font-size:12px;line-height:2.35;color:#c2bfc3;margin:0 0 12px}
+.record-main .facts{border-top:1px solid rgba(185,167,125,.16);padding-top:13px;margin-top:15px;color:#aaa7ae;font-size:11px}
+.toggle{border:1px solid rgba(185,167,125,.43);background:transparent;color:#d2c19c;padding:9px 16px;margin-top:10px;font:11px 'Noto Serif JP',serif;letter-spacing:.1em;cursor:pointer;transition:.3s}
+.toggle:hover{background:rgba(185,167,125,.1)}
+.hidden-record{display:none;border-top:1px solid rgba(185,167,125,.24);margin-top:17px;padding-top:17px;animation:fade .5s ease}
+.hidden-record.open{display:block}
+.hidden-record .label{font:12px 'Cormorant Garamond',serif;letter-spacing:.2em;color:var(--gold);margin-bottom:9px}
+.hidden-record p{color:#c4bdc5}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.realm{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tower{border:1px solid rgba(185,167,125,.25);padding:28px;background:linear-gradient(145deg,rgba(40,36,59,.5),rgba(255,255,255,.012))}
+.tower h3{font:400 25px 'Cormorant Garamond',serif;color:#e3d9ca;margin:0 0 8px}
+.tower .en{font:11px 'Cormorant Garamond',serif;letter-spacing:.2em;color:var(--gold)}
+.tower p{font-size:12px;line-height:2.35;color:#bdb9c1;margin:18px 0 0}
+.timeline{max-width:690px;margin:auto;position:relative}
+.timeline:before{content:"";position:absolute;top:5px;bottom:8px;left:104px;width:1px;background:linear-gradient(transparent,var(--gold),rgba(185,167,125,.12),transparent)}
+.event{display:grid;grid-template-columns:104px 1fr;gap:30px;margin:0 0 36px;position:relative}
+.event:before{content:"✧";position:absolute;left:98px;top:0;color:var(--gold);background:var(--ink);font-size:12px}
+.event time{text-align:right;padding-right:20px;color:var(--gold);font:15px 'Cormorant Garamond',serif}
+.event h3{font-size:13px;font-weight:400;color:#e2d9cb;margin:0 0 7px}
+.event p{font-size:11px;line-height:2.3;color:#aaa8b0;margin:0}
+footer{text-align:center;padding:55px 20px 35px;border-top:1px solid rgba(185,167,125,.18);background:rgba(8,11,19,.35)}
+footer .brand{font:300 19px 'Cormorant Garamond',serif;letter-spacing:.2em;color:#d7cbb4}
+footer p{font:10px 'Cormorant Garamond',serif;letter-spacing:.16em;color:#88858f;margin:15px 0}
+footer a{display:inline-block;color:var(--gold);font-size:11px;margin-top:12px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:650px){
+ header{height:auto;min-height:64px;padding:13px 5%;align-items:flex-start;gap:10px}
+ .logo{font-size:10px;letter-spacing:.12em;padding-top:4px}
+ nav{gap:10px;flex-wrap:wrap;justify-content:flex-end}
+ nav a{font-size:10px;letter-spacing:.04em}
+ .hero{min-height:650px;height:88vh}
+ .section{padding:78px 0}
+ .academy-grid,.realm{grid-template-columns:1fr}
+ .record{grid-template-columns:1fr}
+ .record-side{flex-direction:row;justify-content:flex-start;gap:14px;padding:13px 20px;border-right:0;border-bottom:1px solid rgba(185,167,125,.17)}
+ .record-side .roman{font-size:25px}
+ .record-side small{margin:0}
+ .timeline:before{left:75px}
+ .event{grid-template-columns:75px 1fr;gap:20px}
+ .event:before{left:69px}
+ .event time{font-size:12px;padding-right:14px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="atmosphere"><div class="ambient a"></div><div class="ambient b"></div></div>
+<header>
+ <a class="logo" href="index.html">THE VEILED LIBRARY</a>
+ <nav>
+  <a href="#world">WORLD</a><a href="#academy">ACADEMY</a><a href="#records">RECORDS</a><a href="#realm">REALM</a><a href="#chronicle">CHRONICLE</a>
+ </nav>
+</header>
+<main>
+<section class="hero">
+ <div class="hero-inner">
+  <span class="sig">✧</span>
+  <div class="eyebrow">THE IMPERIAL SCHOOL OF ARCANE ARTS</div>
+  <h1>LUNATIA<br>ACADEMY</h1>
+  <div class="hero-jp">皇立ルナティア高等学校</div>
+  <p class="hero-copy">月の光が尖塔を照らす頃、古い石造りの回廊には<br>誰にも知られぬ術式が淡く灯る。<br>ここでは、人ならざるものを呼び出すことさえ、学問のひとつ。</p>
+ </div>
+ <div class="scroll">SCROLL TO DISCOVER</div>
+</section>
+
+<section class="section alt" id="world">
+ <div class="wrap reveal">
+  <div class="heading"><div class="eyebrow">THE WORLD</div><div class="en">A WORLD OF ARCANA</div><div class="jp">世界観</div><div class="rule"></div></div>
+  <div class="frame">
+   <p class="lead">魔術は、奇跡ではない。<br>この世界における、ひとつの学問である。</p>
+   <p class="jptext">国の各地には魔術の才を持つ者たちが存在し、その技術と知識は長い年月をかけて体系化されてきた。術式を読み解き、薬剤を調合し、異界との境界に触れること。それらは一部の選ばれた者だけに許された神秘であると同時に、厳密な理論と規則に支えられた学術だった。</p>
+   <p class="jptext">魔術師たちは理論を学び、実験を重ねて時には人の領域を越えた存在と対峙する。精霊、悪魔、天使など彼らを召喚し、契約を結ぶことも、正規の研究・実習として認められている。</p>
+   <p class="jptext">ただし、契約は単なる約束ではない。交わされた言葉は術式となり、記された文言は効力を持つ。ひとつの句読点、ひとつの曖昧さが、契約の意味を変えてしまうことさえある。</p>
+   <p class="jptext">知識を得ることと、それを扱う資格を持つことは同じではない。学院の書庫には、今なお閲覧を許されない記録が眠っている。</p>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="academy">
+ <div class="wrap reveal">
+  <div class="heading"><div class="eyebrow">THE INSTITUTION</div><div class="en">LUNATIA ACADEMY</div><div class="jp">皇立ルナティア高等学校</div><div class="rule"></div></div>
+  <div class="frame">
+   <p class="lead">皇室が設立し、運営する<br>魔術師育成のための名門高等学校。</p>
+   <p class="jptext">魔術の才能を持つ生徒たちが集い、理論と実践の両面から術を学ぶ。格式ある校舎は古い石造りで、尖塔や回廊、重厚な扉が学院の歴史を物語っている。夜になると、窓辺の灯りと月光が中庭を静かに照らす。</p>
+   <p class="jptext">校内には専門分野ごとの研究施設が設けられ、授業や実習のために多くの生徒と研究者が行き交う。学院の規律は厳格だが、知識を追究することそのものは奨励されている。</p>
+  </div>
+  <div style="height:25px"></div>
+  <div class="academy-grid">
+   <article class="info-card"><div class="number">01 / THEORY</div><h3>魔術理論室</h3><p>術式の構造、魔力の流れ、発動条件を学ぶ基礎研究の場。黒板には複雑な魔法陣と数式が幾重にも描かれている。</p></article>
+   <article class="info-card"><div class="number">02 / ALCHEMY</div><h3>錬金術研究室</h3><p>薬剤や鉱物、魔力を帯びた素材を扱う研究施設。調合台には器具と標本瓶が整然と並ぶ。</p></article>
+   <article class="info-card"><div class="number">03 / SUMMONING</div><h3>召喚実習室</h3><p>召喚術と異界存在に関する実習を行う部屋。床には儀式用の魔法陣が刻まれ、厳重な管理のもとで使われる。</p></article>
+   <article class="info-card"><div class="number">04 / ARCHIVE</div><h3>禁書庫</h3><p>一般の生徒には閲覧が許されない書物や記録を収蔵する区画。入室には特別な許可が必要となる。</p></article>
+   <article class="info-card"><div class="number">05 / RITUAL</div><h3>大儀式場</h3><p>大規模な術式や契約に関する儀式を執り行う場所。高い天井と円形の床面を持ち、古い紋章が壁面に刻まれている。</p></article>
+   <article class="info-card"><div class="number">06 / LIBRARY</div><h3>中央図書館</h3><p>魔術書、古文書、研究記録を収蔵する学院の知識の中心。静寂の中で、紙をめくる音だけが響く。</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="section alt" id="records">
+ <div class="wrap reveal">
+  <div class="heading"><div class="eyebrow">THE INHABITANTS</div><div class="en">CHARACTER RECORDS</div><div class="jp">学院に関わる者たち</div><div class="rule"></div></div>
+  <div class="records">
+   <article class="record">
+    <div class="record-side"><span class="roman">Ⅰ</span><small>THE CONTRACTOR</small></div>
+    <div class="record-main">
+     <h3>Lazarius Rain Veil</h3><div class="sub">ラザリウス＝レイン＝ヴェイル ｜ 愛称：ラズ</div>
+     <p>種族：上位悪魔　／　性別：男　／　所属：魔界　／　地位：魔界公爵</p>
+     <p>艶やかな漆黒の髪。重く切り揃えられたぱっつん前髪と、常に閉じられた細い糸目。黒い洞角がふたつ頭部から伸びている。黒縁の眼鏡を掛け、白い肌に黒一色の衣装を纏う。鎖で繋がれた懐中時計を携え、細身で長身。指先まで隙のなく優雅な佇まいを崩さない。</p>
+     <p>慇懃無礼で皮肉屋。常に丁寧な敬語を使うが、言葉選びは容赦なく、相手を平然と罵倒する。傲慢で狡猾、頭の回転が速く、他者をからかうことを好む愉快犯。何事にも余裕綽々で、容易には本心を見せない。</p>
+     <p>契約魔術や召喚術に精通し、契約の解釈や言葉の裏を読むことに長ける。契約を破ることはないが、その範囲内であれば抜け穴や曖昧な文言を利用することを躊躇しない。</p>
+     <div class="facts">黒い洞角 ／ 黒縁眼鏡 ／ 懐中時計 ／ 契約魔術 ／ 魔界公爵</div>
+     <button class="toggle" onclick="toggleRecord(this)">＋ 裏設定を読む</button>
+     <div class="hidden-record">
+      <div class="label">BEHIND THE RECORD</div>
+      <p>魔王にも発言権を持つ高位の悪魔。魔界において公爵の地位を占め、契約と召喚に関する知識を有する。主従関係の形式を保ちながら、その立場がいつか逆転する可能性を静かにうかがっている。</p>
+      <p>契約者であるソフィを非常に気に入っており、最終的には魔界へ連れ帰り、自らの傍に置こうと企んでいる。ソフィに近づく者を傍観するつもりはなく、普段の余裕ある態度が崩れると、翼や悪魔の尾が現れることがある。大きな翼で相手を囲い込むこともある。</p>
+      <p>感情が大きく動いた際にも、瞳の色や形が表に現れることはない。変化は声や所作、そして人ならざる身体の発現によって示される。</p>
+      <p>彼が契約の文言をどこまで正確に把握しているのか、そしてどこまで意図的に曖昧さを残しているのかは、本人以外には分からない。</p>
+     </div>
+    </div>
+   </article>
+
+   <article class="record">
+    <div class="record-side"><span class="roman">Ⅱ</span><small>THE STUDENT</small></div>
+    <div class="record-main">
+     <h3>Sophie</h3><div class="sub">ソフィ ｜ 皇立ルナティア高等学校・生徒</div>
+     <p>種族：人間　／　性別：女　／　所属：皇立ルナティア高等学校</p>
+     <p>白い髪を三つ編みにした少女。鼻には小さな絆創膏を貼っている。どこか頼りなく、少しぽんこつな印象を与える。</p>
+     <p>学院に通う生徒であり、召喚をきっかけに上位悪魔ラザリウス＝レイン＝ヴェイルと契約することになる。</p>
+     <div class="facts">三つ編み ／ 鼻の絆創膏／ 学院生</div>
+     <button class="toggle" onclick="toggleRecord(this)">＋ 裏設定を読む</button>
+     <div class="hidden-record">
+      <div class="label">BEHIND THE RECORD</div>
+      <p>あとでソフィの設定はここに入れる。</p>
+     </div>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="realm">
+ <div class="wrap reveal">
+  <div class="heading"><div class="eyebrow">BEYOND THE VEIL</div><div class="en">THE DEMON REALM</div><div class="jp">魔界と黒曜の塔</div><div class="rule"></div></div>
+  <div class="frame">
+   <p class="lead">学院の外側には、異なる理が支配する世界がある。</p>
+   <p class="jptext">魔界は人間の世界とは異なる秩序によって成り立つ領域である。そこには階級と権能が存在し、上位の悪魔たちはそれぞれの地位と領域を持つ。ラズは魔界公爵として高い地位にあり、魔王に対しても発言権を持つ。</p>
+  </div>
+  <div style="height:22px"></div>
+  <div class="tower">
+   <div class="en">THE OBSIDIAN TOWER</div>
+   <h3>黒曜の塔</h3>
+   <p>魔界最北端に建つ、巨大な塔。ラズの完全な私有地であり、外部の者は立ち入りを禁じられている。塔内には図書室、温室、食堂、天文台、広大な居室が備えられ、最上階にはラズの執務室と私室がある。</p>
+   <p>使用人はほとんどおらず、普段は静寂に包まれている。塔全体には強力な結界が施され、外界との往来は厳しく制限されている。</p>
+  </div>
+ </div>
+</section>
+
+<section class="section alt" id="chronicle">
+ <div class="wrap reveal">
+  <div class="heading"><div class="eyebrow">CHRONICLE</div><div class="en">THE FIRST SUMMONING</div><div class="jp">召喚に至るまで</div><div class="rule"></div></div>
+  <div class="timeline">
+   <div class="event"><time>学院生活</time><div><h3>魔術を学ぶ日々</h3><p>ソフィは皇立ルナティア高等学校に通う生徒として、魔術に関する学びを続けている。</p></div></div>
+   <div class="event"><time>ある日</time><div><h3>召喚実習</h3><p>学院で行われる召喚に関する学術・実習。その一つが、思いがけない出会いへとつながっていく。</p></div></div>
+   <div class="event"><time>召喚の時</time><div><h3>上位悪魔の出現</h3><p>召喚によって現れたのは、魔界公爵ラザリウス＝レイン＝ヴェイル。彼はソフィを見た。閉じられた糸目の奥に何が起きたのか、外から窺い知ることはできない。</p></div></div>
+   <div class="event"><time>その後</time><div><h3>契約の始まり</h3><p>二人はこれから契約を結ぶことになる。交わされる言葉の一つひとつが、やがて両者の関係を形作っていく。</p></div></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="brand">LUNATIA ACADEMY</div>
+ <p>THE VEILED LIBRARY ・ ARCHIVE OF THE ARCANE</p>
+ <a href="index.html">← RETURN TO THE LIBRARY</a>
+</footer>
+<script>
+const atmosphere=document.getElementById('atmosphere');
+for(let i=0;i<34;i++){
+ const p=document.createElement('i');p.className='particle';
+ p.style.left=Math.random()*100+'%';p.style.top=Math.random()*100+'%';
+ p.style.setProperty('--duration',(10+Math.random()*18)+'s');
+ p.style.setProperty('--dx',(Math.random()*70-35)+'px');
+ atmosphere.appendChild(p);
+}
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+function toggleRecord(button){
+ const panel=button.nextElementSibling;
+ const open=panel.classList.toggle('open');
+ button.textContent=open?'− 裏設定を閉じる':'＋ 裏設定を読む';
+}
+</script>
+</body>
+</html>
