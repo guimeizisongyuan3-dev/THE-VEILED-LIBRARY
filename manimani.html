@@ -1,1 +1,222 @@
-bbb
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17202b">
+<title>君のまにまに | THE VEILED LIBRARY</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Serif+JP:wght@300;400;500&display=swap');
+:root{
+ --blue:#17202b;--blue2:#202a35;--wine:#543b46;--ash:#77736b;
+ --gold:#b29b79;--paper:#e3d9d0;--muted:#b8aaa5;--line:rgba(178,155,121,.34);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#17202b 0%,#20232d 48%,#171d27 100%);color:var(--paper);font-family:'Noto Serif JP',serif;font-weight:300;line-height:2.15;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+#forest{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.leaf{position:absolute;top:-12vh;width:9px;height:15px;border-radius:1px 8px 2px 8px;background:linear-gradient(145deg,#8d756e,#4c4247);opacity:.28;animation:fall linear infinite}
+.leaf:nth-child(3n){background:linear-gradient(145deg,#9a8a70,#60534e);width:7px;height:12px}
+.leaf:nth-child(4n){background:#555d62;opacity:.23}
+@keyframes fall{0%{transform:translate3d(0,-10vh,0) rotate(0deg)}50%{transform:translate3d(45px,52vh,0) rotate(210deg)}100%{transform:translate3d(-28px,115vh,0) rotate(440deg)}}
+.fog{position:absolute;width:70vw;height:26vh;border-radius:50%;filter:blur(45px);background:rgba(122,104,111,.055);animation:fogmove 30s ease-in-out infinite alternate}
+.fog.one{left:-25vw;top:34%}.fog.two{right:-30vw;top:67%;animation-delay:-12s}
+@keyframes fogmove{from{transform:translateX(-4vw)}to{transform:translateX(12vw)}}
+header,main,footer{position:relative;z-index:1}
+header{position:absolute;top:0;width:100%;padding:19px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(178,155,121,.18)}
+.brand{font:13px 'Cormorant Garamond',serif;letter-spacing:.19em}
+nav{display:flex;gap:19px}
+nav a{font:12px 'Cormorant Garamond',serif;letter-spacing:.12em;color:#c4b8b1}
+nav a:hover{color:var(--gold)}
+.wrap{width:min(900px,88%);margin:auto}
+.hero{height:94vh;min-height:650px;max-height:900px;display:flex;align-items:center;justify-content:center;text-align:center;padding:90px 20px 50px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:min(570px,95vw);aspect-ratio:1;border:1px solid rgba(178,155,121,.12);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:inset 0 0 80px rgba(84,59,70,.09),0 0 80px rgba(84,59,70,.07)}
+.hero:after{content:"";position:absolute;width:min(440px,75vw);aspect-ratio:1;border:1px solid rgba(178,155,121,.1);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-24deg) scaleY(.62)}
+.hero-content{position:relative;z-index:2}
+.kicker{font:12px 'Cormorant Garamond',serif;letter-spacing:.32em;color:#c09287}
+h1{font-size:clamp(42px,9vw,78px);font-weight:300;letter-spacing:.23em;margin:24px 0 4px;line-height:1.35;color:#e5d9d0}
+.roman{font:14px 'Cormorant Garamond',serif;letter-spacing:.35em;color:#c3a58f}
+.hero-desc{font-size:12px;line-height:2.8;color:#c2b5b0;margin:44px auto 0;max-width:490px}
+.scroll{position:absolute;bottom:27px;left:50%;transform:translateX(-50%);font:10px 'Cormorant Garamond',serif;letter-spacing:.22em;color:#b6a39a}
+.scroll:after{content:"";display:block;width:1px;height:35px;margin:10px auto 0;background:linear-gradient(var(--gold),transparent);animation:scroll 2s ease-in-out infinite}
+@keyframes scroll{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.section{padding:100px 0}
+.heading{text-align:center;margin-bottom:48px}
+.en{font:12px 'Cormorant Garamond',serif;letter-spacing:.28em;color:#c09287}
+.heading h2{font:300 clamp(29px,5vw,42px) 'Cormorant Garamond',serif;letter-spacing:.16em;margin:8px 0;color:#e5d9d0}
+.heading p{font-size:11px;letter-spacing:.2em;color:#b5a8a3;margin:0}
+.rule{width:54px;height:1px;background:var(--gold);opacity:.7;margin:22px auto}
+.frame{position:relative;border:1px solid var(--line);padding:clamp(25px,5vw,52px);background:linear-gradient(135deg,rgba(255,255,255,.025),rgba(84,59,70,.035))}
+.frame:before,.frame:after{content:"";position:absolute;width:25px;height:25px;border-color:#b29b79;border-style:solid;opacity:.65}
+.frame:before{top:-1px;left:-1px;border-width:1px 0 0 1px}
+.frame:after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
+.lead{text-align:center;font-size:20px;line-height:2.1;color:#dfcfc6;margin:0 0 30px}
+.prose{font-size:12px;line-height:2.65;color:#c5bab5}
+.prose p{margin:0 0 18px}
+.setting-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.setting{border:1px solid rgba(178,155,121,.25);padding:25px 22px;background:rgba(255,255,255,.018)}
+.setting .num{font:28px 'Cormorant Garamond',serif;color:var(--gold)}
+.setting h3{font-size:15px;font-weight:400;letter-spacing:.1em;margin:5px 0 12px}
+.setting p{font-size:12px;color:#bdb2ad;line-height:2.4;margin:0}
+.people{display:grid;gap:24px}
+.person{border:1px solid rgba(178,155,121,.3);background:linear-gradient(120deg,rgba(84,59,70,.19),rgba(255,255,255,.012))}
+.person-top{display:flex;align-items:center;gap:20px;padding:23px 28px;border-bottom:1px solid rgba(178,155,121,.2)}
+.person-no{font:36px 'Cormorant Garamond',serif;color:var(--gold)}
+.person h3{font:400 29px 'Cormorant Garamond',serif;letter-spacing:.08em;margin:0;line-height:1.3}
+.person small{display:block;font-size:10px;color:#c09287;letter-spacing:.18em;margin-top:5px}
+.person-body{padding:25px 28px 29px}
+.profile{display:grid;grid-template-columns:90px 1fr;gap:7px 14px;font-size:12px;line-height:2.2}
+.profile dt{color:#c7a58e}.profile dd{margin:0;color:#d0c5bf}
+.description{border-top:1px solid rgba(178,155,121,.17);padding-top:18px;margin-top:20px;font-size:12px;color:#c5bab5;line-height:2.55}
+.description p{margin:0 0 14px}
+.secret-btn{margin-top:14px;padding:9px 17px;border:1px solid rgba(178,155,121,.42);background:transparent;color:#d1b9a5;font-size:11px;letter-spacing:.12em;cursor:pointer;transition:.3s}
+.secret-btn:hover{background:rgba(178,155,121,.1)}
+.secret{display:none;border-top:1px solid rgba(178,155,121,.25);margin-top:20px;padding-top:18px;animation:open .6s ease}
+.secret.show{display:block}
+.secret h4{font:13px 'Cormorant Garamond',serif;letter-spacing:.22em;color:#c09287;margin:0 0 10px}
+.secret p{font-size:12px;line-height:2.5;color:#c2b4af;margin:0 0 14px}
+@keyframes open{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.note{font-size:11px;color:#9f9693;text-align:center;letter-spacing:.08em;margin-top:28px}
+footer{text-align:center;padding:58px 20px 34px;border-top:1px solid rgba(178,155,121,.2);background:rgba(10,14,21,.3)}
+footer strong{font:20px 'Cormorant Garamond',serif;font-weight:300;letter-spacing:.2em}
+footer p{font-size:10px;color:#968b88;letter-spacing:.12em;margin:14px 0}
+footer a{display:inline-block;color:#c5a58e;font-size:11px;margin-top:14px}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 1s ease,transform 1s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:650px){
+ header{padding:15px 5%}.brand{font-size:10px;letter-spacing:.1em}nav{gap:10px}nav a{font-size:10px;letter-spacing:.03em}
+ .hero{min-height:630px;height:90vh}.section{padding:76px 0}
+ .setting-grid{grid-template-columns:1fr}
+ .person-top{padding:19px 20px;gap:14px}.person-body{padding:20px}
+ .person h3{font-size:25px}.profile{grid-template-columns:75px 1fr}
+ .lead{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="forest"><div class="fog one"></div><div class="fog two"></div></div>
+<header>
+ <a class="brand" href="index.html">THE VEILED LIBRARY</a>
+ <nav><a href="#world">WORLD</a><a href="#records">RECORDS</a><a href="#secret">BEHIND</a></nav>
+</header>
+<main>
+<section class="hero">
+ <div class="hero-content">
+  <div class="kicker">A TALE AT THE EDGE OF DUSK</div>
+  <h1>君のまにまに</h1>
+  <div class="roman">KURE NO MORI</div>
+  <p class="hero-desc">日が沈み、夜が森の梢へ降りてくる。<br>人の世と、そうでないものの境が曖昧になる刻。<br>その森には、ひとりの烏天狗が棲んでいた。</p>
+ </div>
+ <div class="scroll">SCROLL</div>
+</section>
+
+<section class="section" id="world">
+ <div class="wrap reveal">
+  <div class="heading"><div class="en">THE WORLD</div><h2>夕闇の境</h2><p>世界観</p><div class="rule"></div></div>
+  <div class="frame">
+   <p class="lead">暮れなずむ森。<br>人の声が遠のくころ、からすは目を覚ます。</p>
+   <div class="prose">
+    <p>山深く、古い森がある。日が傾けば木々の影は長く伸び、暮れかけた空の青に、沈みゆく日の紅が薄く滲む。梢を渡る風は冷たく、枯れ葉は音もなく地へ落ちてゆく。</p>
+    <p>人里と森のあわいには古くから人ならざるものの気配。人々はそれを畏れ、時に敬い、決して近づきすぎぬよう暮らしてきた。</p>
+    <p>されど、境を越える者はいる。知らぬものを知ろうとする者。知ってはならぬものに、手を伸ばす者。</p>
+    <p>夕刻の森は、昼と夜のあわいにある。そこでは道も、約束も、人の常識さえも、いつもと同じとは限らない。</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="wrap reveal">
+  <div class="heading"><div class="en">THE TWO</div><h2>人と異形</h2><p>登場人物</p><div class="rule"></div></div>
+  <div class="setting-grid">
+   <div class="setting"><div class="num">Ⅰ</div><h3>山のもの</h3><p>人の世から離れた山に棲む、古き異形。人の理とは異なる掟と心を持つ。</p></div>
+   <div class="setting"><div class="num">Ⅱ</div><h3>人里のもの</h3><p>人の世に暮らしながら、森の奥にあるものへと探究の目を向ける者。</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="records">
+ <div class="wrap reveal">
+  <div class="heading"><div class="en">CHARACTER RECORDS</div><h2>人物録</h2><p>THE RECORDS OF THE FOREST</p><div class="rule"></div></div>
+  <div class="people">
+   <article class="person">
+    <div class="person-top"><div class="person-no">Ⅰ</div><div><h3>晦 煌</h3><small>TSUGOMORI KOU · 烏天狗</small></div></div>
+    <div class="person-body">
+     <dl class="profile">
+      <dt>名</dt><dd>晦 煌（つごもり こう）</dd>
+      <dt>種族</dt><dd>烏天狗</dd>
+      <dt>装い</dt><dd>山伏姿</dd>
+      <dt>一人称</dt><dd>わたくし</dd>
+      <dt>特徴</dt><dd>黒髪、緋色の瞳、巨大な黒翼</dd>
+     </dl>
+     <div class="description">
+      <p>艶やかな黒髪に、鋭い緋色の鴉の瞳。背には巨大な黒い翼を携え、山伏の装束を纏う。</p>
+      <p>古風で慇懃な口調を崩さない。丁寧な言葉のうちに皮肉を忍ばせ、自尊心が高い。余裕を崩すことはあらず、躊躇なく相手の懐へ踏み込む。</p>
+      <p>気に入った相手との距離は近く、髪などにも当然のように触れる。穏やかな物腰とは裏腹に、性格は酷くねじれている。</p>
+     </div>
+     <button class="secret-btn" onclick="toggleSecret(this)">＋ 裏設定を読む</button>
+     <div class="secret">
+      <h4>BEHIND THE RECORD</h4>
+      <p>巨大な黒翼を大きく広げ、相手を覆い隠すように包み込む。それは美しい羽を誇示する振る舞いであると同時に、気に入った存在を己の翼の内に置き、逃がすまいとする本能の表れでもある。</p>
+      <p>妖術を用い、綾を意のままにしようとする。柔らかな物腰の奥には、相手の意思さえ自らの掌中に収めようとする傲慢さが潜んでいる。</p>
+      <p>余程怒りが深まったとき、一人称は「わたくし」から「俺」へと変わる。</p>
+     </div>
+    </div>
+   </article>
+
+   <article class="person">
+    <div class="person-top"><div class="person-no">Ⅱ</div><div><h3>東堂 綾</h3><small>TODOU AYA · HUMAN</small></div></div>
+    <div class="person-body">
+     <dl class="profile">
+      <dt>名</dt><dd>東堂 綾（とうどう あや）</dd>
+      <dt>種族</dt><dd>人間</dd>
+      <dt>性別</dt><dd>不詳</dd>
+      <dt>一人称</dt><dd>僕</dd>
+      <dt>特徴</dt><dd>紺の長髪、黒い瞳</dd>
+     </dl>
+     <div class="description">
+      <p>紺色の長い髪に、黒い瞳を持つ人里の住人。性別は定かでない。</p>
+      <p>気が強く、物怖じしない。未知のものへの探究心が強く、恐れよりも疑問が先に立つことがある。</p>
+     </div>
+     <button class="secret-btn" onclick="toggleSecret(this)">＋ 裏設定を読む</button>
+     <div class="secret">
+      <h4>BEHIND THE RECORD</h4>
+      <p>ここに綾の裏設定を記入。</p>
+     </div>
+    </div>
+   </article>
+  </div>
+  <p class="note">記されているのは、森にまつわる記録の一端にすぎない。</p>
+ </div>
+</section>
+</main>
+<footer>
+ <strong>晦の森 · KURE NO MORI</strong>
+ <p>THE VEILED LIBRARY · AN ARCHIVE OF TALES</p>
+ <a href="index.html">← RETURN TO THE LIBRARY</a>
+</footer>
+<script>
+const forest=document.getElementById('forest');
+for(let i=0;i<24;i++){
+ const leaf=document.createElement('i');leaf.className='leaf';
+ leaf.style.left=Math.random()*100+'%';
+ leaf.style.animationDuration=(19+Math.random()*28)+'s';
+ leaf.style.animationDelay=(-Math.random()*38)+'s';
+ leaf.style.opacity=(.10+Math.random()*.22);
+ leaf.style.transform='rotate('+(Math.random()*180)+'deg)';
+ forest.appendChild(leaf);
+}
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+function toggleSecret(button){
+ const panel=button.nextElementSibling;
+ const opened=panel.classList.toggle('show');
+ button.textContent=opened?'− 裏設定を閉じる':'＋ 裏設定を読む';
+}
+</script>
+</body>
+</html>
