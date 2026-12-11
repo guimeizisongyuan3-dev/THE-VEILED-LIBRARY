@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171615">
+<meta name="description" content="グラノヴィア共和国、北方観測任務に関する記録。アルセンの帰途にまつわる資料。">
+<title>帰途 | The Veiled Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#171615;--bg2:#1d1b19;--panel:#24211e;--ink:#e2ddd2;
+  --muted:#aaa397;--dim:#77736b;--gold:#aa9474;--line:#49443d;
+  --pale:#c8c0b1;--rust:#806b5c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--ink);font-family:'Shippori Mincho',serif;line-height:2;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}button{font:inherit}
+.topbar{position:fixed;z-index:30;top:0;left:0;width:100%;min-height:62px;padding:12px 6%;display:flex;justify-content:space-between;align-items:center;background:rgba(23,22,21,.82);backdrop-filter:blur(12px);border-bottom:1px solid rgba(170,148,116,.22)}
+.brand{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:15px;letter-spacing:3px}
+.toplink{font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:2px;color:var(--muted)}
+.hero{min-height:100svh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:110px 24px 90px;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,rgba(132,111,91,.17),transparent 56%),linear-gradient(180deg,#211e1b 0%,#171615 82%)}
+.hero:before,.hero:after{content:"";position:absolute;left:50%;top:50%;width:min(76vw,390px);aspect-ratio:1;border:1px solid rgba(170,148,116,.15);border-radius:50%;transform:translate(-50%,-50%);animation:turn 78s linear infinite}
+.hero:after{width:min(92vw,480px);border-color:rgba(200,192,177,.08);animation-direction:reverse;animation-duration:112s}
+@keyframes turn{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hero-inner{position:relative;z-index:2;max-width:720px}
+.kicker,.eyebrow{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:12px;letter-spacing:5px;text-transform:uppercase}
+.hero h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(48px,12vw,88px);letter-spacing:8px;line-height:1.05;margin:25px 0 20px;animation:rise 2s both}
+.hero-sub{font-size:12px;letter-spacing:4px;color:#c2b8a8}
+.hero-note{margin:55px auto 0;color:var(--muted);font-size:11px;letter-spacing:2px;line-height:2.6}
+.scroll-cue{position:absolute;bottom:27px;left:50%;transform:translateX(-50%);font:11px 'Cormorant Garamond',serif;letter-spacing:4px;color:var(--gold)}
+.scroll-cue:after{content:"";display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(var(--gold),transparent);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.55);transform-origin:top;opacity:.4}50%{transform:scaleY(1);opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(22px);letter-spacing:13px}to{opacity:1;transform:translateY(0);letter-spacing:8px}}
+.particles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.particle{position:absolute;top:-12px;width:3px;height:3px;border-radius:50%;background:#d6cbbb;opacity:0;filter:blur(.3px);animation:fall linear infinite}
+.particle.dust{width:2px;height:2px;background:#a88f78;filter:blur(.8px)}
+@keyframes fall{0%{transform:translate3d(0,-5vh,0);opacity:0}12%{opacity:.55}85%{opacity:.35}100%{transform:translate3d(var(--drift),110vh,0);opacity:0}}
+section{padding:100px 8%;position:relative}
+.section-head{text-align:center;margin-bottom:48px}
+.section-no{font:12px 'Cormorant Garamond',serif;letter-spacing:4px;color:var(--gold)}
+.section-title{font:300 clamp(27px,6vw,39px) 'Cormorant Garamond',serif;letter-spacing:4px;color:var(--ink);margin:7px 0}
+.section-caption{font-size:10px;letter-spacing:3px;color:var(--dim)}
+.introduction{max-width:650px;margin:auto;text-align:center;color:#c0b9ad;font-size:13px;line-height:2.85}
+.introduction .space{display:block;height:22px}
+.rule{height:1px;width:0;max-width:170px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:45px auto;transition:width 1.5s ease}
+.rule.visible{width:100%}
+.world{background:linear-gradient(180deg,#1a1917,#201d1a 55%,#191816)}
+.world-grid{max-width:780px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(170,148,116,.18);border:1px solid rgba(170,148,116,.18)}
+.world-item{background:#1d1b19;padding:25px 22px;min-height:120px}
+.world-label{font:11px 'Cormorant Garamond',serif;letter-spacing:3px;color:var(--gold);margin-bottom:9px}
+.world-value{font-size:13px;color:#cbc3b6;line-height:1.9}
+.people{background:#171615}
+.person{max-width:850px;margin:0 auto 100px;position:relative}
+.person:last-child{margin-bottom:0}
+.person-head{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:28px}
+.person-index{font:12px 'Cormorant Garamond',serif;letter-spacing:4px;color:var(--gold)}
+.person-name{font-size:clamp(25px,6vw,38px);font-weight:400;letter-spacing:3px;line-height:1.55;margin-top:5px}
+.person-latin{font:14px 'Cormorant Garamond',serif;letter-spacing:3px;color:var(--muted)}
+.person-age{font:12px 'Cormorant Garamond',serif;letter-spacing:2px;color:var(--dim);text-align:right;white-space:nowrap}
+.person-layout{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:35px;align-items:start}
+.person-copy{font-size:13px;color:#c9c2b7;line-height:2.4}
+.person-copy p{margin-bottom:20px}.person-copy p:last-child{margin-bottom:0}
+.person-aside{border-left:1px solid rgba(170,148,116,.35);padding:5px 0 5px 18px;color:var(--muted);font-size:11px;line-height:2.2}
+.aside-label{font:11px 'Cormorant Garamond',serif;letter-spacing:2px;color:var(--gold);margin-bottom:8px}
+.traits{display:flex;flex-wrap:wrap;gap:7px;margin-top:23px}
+.trait{border:1px solid #49443d;padding:3px 10px;color:#bdb5a8;font-size:10px;letter-spacing:1px}
+.sealed{margin-top:35px;border-top:1px solid rgba(170,148,116,.23);padding-top:22px}
+.sealed-label{font:11px 'Cormorant Garamond',serif;letter-spacing:3px;color:var(--gold);margin-bottom:13px}
+.sealed button{width:100%;text-align:left;background:transparent;border:1px solid #514a41;color:#d0c7b9;padding:14px 17px;font-size:12px;letter-spacing:1px;cursor:pointer;transition:background .4s,border-color .4s,color .4s}
+.sealed button:after{content:"＋";float:right;color:var(--gold);font-family:'Cormorant Garamond',serif}
+.sealed button[aria-expanded="true"]:after{content:"−"}
+.sealed button:active{background:#302a24}
+.secret-content{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .8s ease,opacity .8s ease,margin .8s ease;margin-top:0}
+.secret-content.open{grid-template-rows:1fr;opacity:1;margin-top:17px}
+.secret-inner{overflow:hidden;min-height:0}
+.secret-paper{position:relative;background:linear-gradient(135deg,rgba(55,47,40,.8),rgba(31,28,25,.96));border-left:2px solid var(--gold);padding:23px 22px;color:#d0c6b8;font-size:12px;line-height:2.4}
+.secret-paper:before{content:"RESTRICTED / PERSONAL RECORD";display:block;font:10px 'Cormorant Garamond',serif;letter-spacing:3px;color:var(--gold);margin-bottom:17px}
+.secret-paper p{margin-bottom:17px}.secret-paper p:last-child{margin-bottom:0}
+.afterword{max-width:700px;margin:0 auto;text-align:center;color:#bcb4a8;font-size:12px;line-height:2.8}
+.afterword .last-line{font:italic 22px 'Cormorant Garamond',serif;letter-spacing:2px;color:#d0c5b5;margin-top:35px}
+.note{max-width:690px;margin:0 auto;text-align:center;color:#8f897f;font-size:11px;line-height:2.6}
+.footer{padding:35px 20px;text-align:center;border-top:1px solid #403a33;color:var(--dim);font:11px 'Cormorant Garamond',serif;letter-spacing:3px}
+.footer a{display:inline-block;margin-bottom:12px;color:var(--gold)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 1.1s ease,transform 1.1s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:620px){
+ .topbar{padding:11px 5%}.brand{font-size:13px;letter-spacing:2px}.toplink{font-size:11px}
+ section{padding:78px 7%}.hero{min-height:94svh}.hero h1{letter-spacing:5px}
+ .world-grid{grid-template-columns:1fr}.world-item{min-height:0;padding:20px}
+ .person-head{grid-template-columns:1fr;gap:5px}.person-age{text-align:left}
+ .person-layout{grid-template-columns:1fr;gap:23px}.person-aside{border-left:0;border-top:1px solid rgba(170,148,116,.25);padding:15px 0 0}
+ .person-copy{font-size:12px;line-height:2.45}.secret-paper{padding:19px 17px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">THE VEILED LIBRARY</a>
+  <a class="toplink" href="#opening">GRANOVIA / RECORD 002</a>
+</header>
+
+<main>
+  <section class="hero" id="opening">
+    <div class="particles" id="particles" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="kicker">COLLECTION 002　/　GRANOVIA</div>
+      <h1>THE WAY<br>HOME</h1>
+      <p class="hero-sub">帰　途</p>
+      <p class="hero-note">GRANOVIA REPUBLIC　—　NORTHERN TERRITORY<br>OBSERVATION PERSONNEL &amp; FIELD RECORDS</p>
+    </div>
+    <div class="scroll-cue">SCROLL TO READ</div>
+  </section>
+
+  <section id="introduction">
+    <div class="section-head reveal">
+      <div class="section-no">FOREWORD / 002</div>
+      <h2 class="section-title">The Way Home</h2>
+      <div class="section-caption">序　—　帰途に関する記録</div>
+    </div>
+    <div class="introduction reveal">
+      北方の観測地より、二名の帰還記録。<br>
+      アルセンとミレナ。共和国に仕える、ふたりの観測手。
+      <span class="space"></span>
+      彼らは帰るところだった。
+      <span class="space"></span>
+      道は白く、空は低く、遠くと近くの区別さえ曖昧になる。<br>
+      足跡は後ろに。後ろに続くものはひとつに。
+      <span class="space"></span>
+      アルセンはよく喋る。<br>
+      ミレナもよく喋る。<br>
+      沈黙が訪れるたび、どちらかが言葉を置いていく。
+      <span class="space"></span>
+      だから、ふたりは寂しくない。<br>
+      だから、ふたりは迷わない。
+      <span class="space"></span>
+      帰る場所は、まだ遠い。<br>
+      それでも彼らは歩いている。<br>
+      ひとり分の足音を、ふたり分のものとして。
+    </div>
+    <div class="rule reveal"></div>
+  </section>
+
+  <section class="world" id="world">
+    <div class="section-head reveal">
+      <div class="section-no">COUNTRY FILE / 002</div>
+      <h2 class="section-title">Granovia</h2>
+      <div class="section-caption">グラノヴィア共和国　—　任務概要</div>
+    </div>
+    <div class="world-grid reveal">
+      <div class="world-item"><div class="world-label">LOCATION</div><div class="world-value">北方地域・山岳観測区</div></div>
+      <div class="world-item"><div class="world-label">CLIMATE</div><div class="world-value">長期の寒冷期。視界を奪う降雪と強風。</div></div>
+      <div class="world-item"><div class="world-label">ASSIGNMENT</div><div class="world-value">共和国所属・北方観測任務</div></div>
+      <div class="world-item"><div class="world-label">STATUS</div><div class="world-value">帰還記録の一部に不明瞭な点あり。</div></div>
+    </div>
+  </section>
+
+  <section class="people" id="personnel">
+    <div class="section-head reveal">
+      <div class="section-no">PERSONNEL FILES / 002</div>
+      <h2 class="section-title">Those on the Return</h2>
+      <div class="section-caption">観測手　—　人物記録</div>
+    </div>
+
+    <article class="person reveal" id="arsen">
+      <div class="person-head">
+        <div>
+          <div class="person-index">FILE 001　/　THE RETURNER</div>
+          <h3 class="person-name">アルセン</h3>
+          <div class="person-latin">ARSEN</div>
+        </div>
+        <div class="person-age">MALE<br>GRANOVIA</div>
+      </div>
+      <div class="person-layout">
+        <div class="person-copy">
+          <p>グラノヴィア共和国所属の男性観測手。任務中の事故により、同行者ミレナとともに帰還を目指すこととなった。</p>
+          <p>軽い口調で飄々としており、深刻な状況でも冗談を交える。気負いを見せず、どこか掴みどころのない人物。沈黙が長く続くことを好まず、思いついたことをそのまま口にする。</p>
+          <p>ミレナへの愛情は深く、深く。彼女を気遣い、何かにつけて声をかける。彼女が隣にいることを当然のように受け止め、二人で帰ることを疑っていない。</p>
+          <p>ただ、ミレナの腹部には大きな穴が空いている。本人もそれを目にしているはずだが、理由については心当たりがないらしい。尋ねることもあれば、いつの間にか忘れていることもある。</p>
+          <div class="traits">
+            <span class="trait">観測手</span><span class="trait">軽口</span><span class="trait">帰還</span><span class="trait">足跡</span>
+          </div>
+        </div>
+        <aside class="person-aside">
+          <div class="aside-label">PERSONAL DATA</div>
+          男性<br>年齢不詳<br><br>
+          <div class="aside-label">AFFILIATION</div>
+          グラノヴィア共和国<br>北方観測任務<br><br>
+          <div class="aside-label">MOTIF</div>
+          足跡<br>帰路・記憶
+        </aside>
+      </div>
+      <div class="sealed">
+        <div class="sealed-label">SEALED RECORD / A</div>
+        <button type="button" aria-expanded="false" aria-controls="secret-arsen" onclick="toggleRecord(this,'secret-arsen')">記録を開く　—　非公開資料</button>
+        <div class="secret-content" id="secret-arsen">
+          <div class="secret-inner"><div class="secret-paper">
+            <p>ミレナは既に死亡している。</p>
+            <p>孤立した環境のなかで、アルセンは生き延びるために彼女の遺体を口にした。生存への欲求は、彼が大切にしていたものよりも強かった。彼は生き残り、その事実だけが残った。</p>
+            <p>しかし、彼はそれを認めていない。現在もミレナが生きて隣にいると信じ、彼女と会話を交わし、二人で帰還するために歩き続けている。</p>
+            <p>ミレナへの愛情は偽りではない。彼女を大切に思う気持ちも、帰りたいという願いも本物である。だからこそ、彼は自分が何をしたのかを理解できない。</p>
+            <p>彼が極限状態を脱し、現実へ戻るとき、隣にいるはずの彼女は姿を保てなくなる。</p>
+          </div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="person reveal" id="mirena">
+      <div class="person-head">
+        <div>
+          <div class="person-index">FILE 002　/　THE COMPANION</div>
+          <h3 class="person-name">ミレナ</h3>
+          <div class="person-latin">MIRENA</div>
+        </div>
+        <div class="person-age">FEMALE<br>GRANOVIA</div>
+      </div>
+      <div class="person-layout">
+        <div class="person-copy">
+          <p>グラノヴィア共和国所属の女性観測手。アルセンの同行者であり、同じ任務に従事していた。</p>
+          <p>快活で口数が多く、思ったことを素直に口にする。よく笑い、よく呆れ、よく喋る。アルセンの軽口にも遠慮なく応じ、必要ならば容赦なく言い返す。</p>
+          <p>状況を見極めることに長け、帰還への意志も強い。アルセンを励まし、ときには先を歩いて道を示す。沈黙が続けば自分から話し始め、彼が立ち止まれば、置いていくよと軽く急かす。</p>
+          <p>腹部には大きな穴が空いている。だが、本人はそれを特に気に留めていない。寒さも痛みも、彼女の口から語られることはない。</p>
+          <div class="traits">
+            <span class="trait">観測手</span><span class="trait">快活</span><span class="trait">道しるべ</span><span class="trait">空虚</span>
+          </div>
+        </div>
+        <aside class="person-aside">
+          <div class="aside-label">PERSONAL DATA</div>
+          女性<br><br>
+          <div class="aside-label">AFFILIATION</div>
+          グラノヴィア共和国<br>北方観測任務<br><br>
+          <div class="aside-label">MOTIF</div>
+          空白<br>声・道しるべ
+        </aside>
+      </div>
+      <div class="sealed">
+        <div class="sealed-label">SEALED RECORD / B</div>
+        <button type="button" aria-expanded="false" aria-controls="secret-mirena" onclick="toggleRecord(this,'secret-mirena')">記録を開く　—　非公開資料</button>
+        <div class="secret-content" id="secret-mirena">
+          <div class="secret-inner"><div class="secret-paper">
+            <p>ミレナは既に死亡している。現在アルセンの前に現れている彼女は、彼の記憶と認識によって形作られた幻覚である。</p>
+            <p>その人格は生前のミレナを基にしている。快活で、よく喋り、アルセンの言葉に応じる。生前と変わらない調子で彼を励まし、帰路を示し続ける。</p>
+            <p>ただし、その言葉の向かう先はいつも帰還である。彼女は彼を立ち止まらせず、歩かせる。彼が何かを思い出しかけても、いつもの調子で別の話を始める。</p>
+            <p>腹部の欠損は、アルセンが認識できずにいる真実の反映である。彼女自身がそれを説明することはない。</p>
+            <p>彼女は、アルセンが極限状態を脱したときに消える。帰還を果たすことが、彼女との別れになる。</p>
+          </div></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="afterword">
+    <div class="section-head reveal">
+      <div class="section-no">END OF EXTRACT / 004</div>
+      <h2 class="section-title">A Place to Return</h2>
+      <div class="section-caption">記録の余白</div>
+    </div>
+    <div class="afterword reveal">
+      帰る場所がある。<br>
+      帰る相手がいる。<br>
+      そう信じているあいだ、道は途切れない。
+      <br><br>
+      彼女は先を歩く。<br>
+      彼はその背を追う。<br>
+      足跡はふたつ、声もふたつ。
+      <br><br>
+      けれど、雪は何も数えない。<br>
+      何を覆ったのかも、誰を残したのかも。
+      <div class="last-line">Somewhere, the way home remains.</div>
+    </div>
+  </section>
+
+  <section class="world" id="related">
+    <div class="section-head reveal">
+      <div class="section-no">RELATED RECORDS</div>
+      <h2 class="section-title">The Same Country</h2>
+      <div class="section-caption">同じ国に残された、別の記録</div>
+    </div>
+    <div class="note reveal">
+      この記録は、グラノヴィア共和国を舞台とする北方戦線の資料と同じ世界に属する。<br>
+      同じ冬の下に、異なる任務があり、異なる帰還がある。<br>
+      すべての記録が、同じ結末を持つわけではない。
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <a href="index.html">← RETURN TO THE LIBRARY</a><br>
+  THE VEILED LIBRARY　/　THE WAY HOME<br>
+  <span style="font-family:'Shippori Mincho',serif;font-size:9px;letter-spacing:2px">ALL RECORDS PRESERVED</span>
+</footer>
+
+<script>
+// 静かに降り続ける雪と、風に流される細かな塵
+(function(){
+  const field=document.getElementById('particles');
+  if(!field)return;
+  for(let i=0;i<42;i++){
+    const p=document.createElement('i');
+    p.className='particle'+(i%6===0?' dust':'');
+    p.style.left=(Math.random()*100)+'%';
+    p.style.animationDuration=(13+Math.random()*20)+'s';
+    p.style.animationDelay=(-Math.random()*28)+'s';
+    p.style.setProperty('--drift',(Math.random()*90-45)+'px');
+    p.style.opacity=(.18+Math.random()*.4).toFixed(2);
+    field.appendChild(p);
+  }
+})();
+
+// スクロールに合わせて記録を静かに出現させる
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal,.rule').forEach(el=>observer.observe(el));
+
+// 非公開資料の開閉
+function toggleRecord(button,id){
+  const panel=document.getElementById(id);
+  const isOpen=button.getAttribute('aria-expanded')==='true';
+  button.setAttribute('aria-expanded',String(!isOpen));
+  panel.classList.toggle('open',!isOpen);
+}
+</script>
+</body>
+</html>
